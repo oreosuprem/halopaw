@@ -465,7 +465,7 @@
                 </h2>
                 <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqHalopaw">
                     <div class="accordion-body small text-muted">
-                        <strong>Homecare</strong> menghadirkan dokter atau tim grooming langsung ke alamat rumah Anda, sedangkan <strong>Pet Hotel</strong> adalah layanan penitipan menginap di klinik dengan pilihan kamar Standard, Deluxe AC, dan VIP Suite.
+                        <strong>Homecare</strong> menghadirkan dokter atau tim grooming langsung ke alamat rumah Anda, sedangkan <strong>Pet Hotel</strong> adalah layanan penitipan menginap di klinik dengan pilihan kamar Standard Room dan Deluxe Room.
                     </div>
                 </div>
             </div>

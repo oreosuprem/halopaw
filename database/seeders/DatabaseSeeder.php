@@ -284,9 +284,8 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Grooming Medis Anti Kutu & Jamur', 'slug' => 'grooming-anti-kutu-jamur', 'category' => 'grooming', 'description' => 'Perawatan mandi menggunakan sampo medis khusus untuk mengatasi kutu dan jamur kulit.', 'price' => 165000, 'duration_minutes' => 75, 'icon' => 'bi-stars'],
             ['name' => 'Homecare Pemeriksaan Dokter', 'slug' => 'homecare-pemeriksaan-dokter', 'category' => 'homecare', 'description' => 'Dokter hewan datang langsung ke rumah Anda untuk pemeriksaan, injeksi vitamin, atau vaksin.', 'price' => 175000, 'duration_minutes' => 45, 'icon' => 'bi-house-heart'],
             ['name' => 'Homecare Grooming di Rumah', 'slug' => 'homecare-grooming', 'category' => 'homecare', 'description' => 'Layanan grooming higienis di rumah agar hewan tidak stres selama perjalanan.', 'price' => 160000, 'duration_minutes' => 75, 'icon' => 'bi-house-check'],
-            ['name' => 'Pet Hotel Kamar Standard', 'slug' => 'pet-hotel-standard', 'category' => 'pet_hotel', 'description' => 'Kandang individual nyaman, ventilasi baik, jadwal makan teratur, dan laporan harian.', 'price' => 75000, 'duration_minutes' => 1440, 'icon' => 'bi-house'],
-            ['name' => 'Pet Hotel Kamar Deluxe AC', 'slug' => 'pet-hotel-deluxe', 'category' => 'pet_hotel', 'description' => 'Ruang ber-AC, sesi bermain harian, alas tidur empuk, dan update foto/video setiap hari.', 'price' => 125000, 'duration_minutes' => 1440, 'icon' => 'bi-building-check'],
-            ['name' => 'Pet Hotel VIP Suite + CCTV', 'slug' => 'pet-hotel-vip', 'category' => 'pet_hotel', 'description' => 'Ruang privat luas ber-AC, akses pantau CCTV 24 jam, dan pendampingan ekstra.', 'price' => 200000, 'duration_minutes' => 1440, 'icon' => 'bi-award'],
+            ['name' => 'Pet Hotel Standard Room', 'slug' => 'pet-hotel-standard', 'category' => 'pet_hotel', 'description' => 'Kandang individual bertingkat dengan rak istirahat, mangkuk stainless, area litter box, pencahayaan alami & ventilasi baik.', 'price' => 75000, 'duration_minutes' => 1440, 'icon' => 'bi-house'],
+            ['name' => 'Pet Hotel Deluxe Room', 'slug' => 'pet-hotel-deluxe', 'category' => 'pet_hotel', 'description' => 'Ruang suite kaca privat ber-AC dengan kasur empuk, mangkuk makan/minum, kamera CCTV 24 jam, dan update foto harian.', 'price' => 125000, 'duration_minutes' => 1440, 'icon' => 'bi-building-check'],
         ];
 
         foreach ($services as $svc) {
@@ -557,12 +556,12 @@ class DatabaseSeeder extends Seeder
             'booking_code' => 'HTL-20261125-04',
             'user_id' => $customer4->id,
             'pet_id' => $mochi->id,
-            'room_type' => 'VIP Suite',
+            'room_type' => 'Deluxe Room',
             'check_in_date' => now()->addDays(14)->toDateString(),
             'check_out_date' => now()->addDays(16)->toDateString(),
             'nights' => 2,
-            'price_per_night' => 200000,
-            'total_fee' => 400000,
+            'price_per_night' => 125000,
+            'total_fee' => 250000,
             'feeding_instructions' => 'Hay segar dan pelet kelinci pagi/sore.',
             'status' => 'confirmed',
             'payment_status' => 'paid',
@@ -917,7 +916,7 @@ class DatabaseSeeder extends Seeder
         Promotion::create([
             'title' => 'Gratis 1x Vitamin Bulu untuk Pet Hotel >3 Malam',
             'code' => 'HOTELHEMAT',
-            'description' => 'Penitipan minimal 3 malam di Kamar Deluxe atau VIP mendapatkan suplemen gratis.',
+            'description' => 'Penitipan minimal 3 malam di Deluxe Room mendapatkan suplemen gratis.',
             'discount_percent' => 0,
             'discount_amount' => 30000,
             'min_purchase' => 250000,
