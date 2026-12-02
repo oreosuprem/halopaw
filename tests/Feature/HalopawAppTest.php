@@ -972,4 +972,110 @@ class HalopawAppTest extends TestCase
             'new_time' => '13:00',
         ])->assertSessionHas('error');
     }
+
+    public function test_indonesian_phone_validation_across_features(): void
+    {
+        $invalidPhones = [
+            '1234567890',      // tidak diawali 08
+            '08123',           // terlalu pendek (<10 digit)
+            '081234567890123', // terlalu panjang (>14 digit)
+            '0812abc67890',    // mengandung huruf
+            '+6281234567890',  // bukan format 08
+            '081111111111',    // angka berulang asal-asalan
+            '080000000000',    // angka 0 semua setelah 08
+        ];
+
+        $customer = User::where('role', 'customer')->firstOrFail();
+        $doctor = User::where('role', 'doctor')->firstOrFail();
+        $admin = User::where('role', 'admin')->firstOrFail();
+        $superadmin = User::where('role', 'super_admin')->firstOrFail();
+        $pet = Pet::where('user_id', $customer->id)->firstOrFail();
+        $homecareSvc = ClinicService::where('category', 'homecare')->firstOrFail();
+
+        // 1. Register
+        foreach ($invalidPhones as $index => $badPhone) {
+            $this->post(route('register.post'), [
+                'name' => 'Test User ' . $index,
+                'email' => "badphone{$index}@example.com",
+                'phone' => $badPhone,
+                'password' => 'password123',
+                'password_confirmation' => 'password123',
+            ])->assertSessionHasErrors('phone');
+        }
+
+        // 2. Customer Profile
+        $this->actingAs($customer)->put(route('customer.profile.update'), [
+            'name' => $customer->name,
+            'phone' => '082222222222',
+            'address' => 'Jl. Mawar No. 1',
+        ])->assertSessionHasErrors('phone');
+
+        // 3. General Profile (Admin/Owner)
+        $this->actingAs($admin)->put(route('profile.update'), [
+            'name' => $admin->name,
+            'phone' => '+6281234567890',
+        ])->assertSessionHasErrors('phone');
+
+        // 4. Doctor Profile
+        $this->actingAs($doctor)->put(route('doctor.profile.update'), [
+            'name' => $doctor->name,
+            'phone' => '0812abc67890',
+        ])->assertSessionHasErrors('phone');
+
+        // 5. Homecare
+        $this->actingAs($customer)->post(route('customer.homecares.store'), [
+            'pet_id' => $pet->id,
+            'service_id' => $homecareSvc->id,
+            'visit_date' => now()->addDays(12)->toDateString(),
+            'visit_time' => '10:00',
+            'address' => 'Jl. Melati No. 5',
+            'phone' => '08123',
+        ])->assertSessionHasErrors('phone');
+
+        // 6. Checkout
+        $this->actingAs($customer)->post(route('shop.checkout.process'), [
+            'shipping_name' => $customer->name,
+            'shipping_phone' => '081111111111',
+            'shipping_address' => 'Jl. Kenanga No. 8',
+            'payment_method' => 'transfer',
+        ])->assertSessionHasErrors('shipping_phone');
+
+        // 7. SuperAdmin Kelola Pengguna
+        $this->actingAs($superadmin)->post(route('superadmin.users.store'), [
+            'name' => 'Staff Test',
+            'email' => 'staffbadphone@example.com',
+            'phone' => '1234567890',
+            'role' => 'admin',
+            'password' => 'password123',
+        ])->assertSessionHasErrors('phone');
+
+        // 8. SuperAdmin Clinic Settings
+        $this->actingAs($superadmin)->put(route('superadmin.settings.update'), [
+            'clinic_name' => 'HaloPaw Clinic',
+            'clinic_phone' => '089999999999',
+            'clinic_address' => 'Jl. Klinik No. 1',
+            'clinic_hours' => '08:00 - 20:00',
+            'clinic_lat' => '-6.2',
+            'clinic_lng' => '106.8',
+            'homecare_base_fee' => '50000',
+            'homecare_per_km_fee' => '5000',
+            'homecare_max_radius_km' => '15',
+            'whatsapp_number' => '6281234567890',
+        ])->assertSessionHasErrors('clinic_phone');
+
+        // 9. Valid Indonesian phone numbers pass validation
+        $this->post(route('register.post'), [
+            'name' => 'Valid User',
+            'email' => 'validphone@example.com',
+            'phone' => '081234567890',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+        ])->assertSessionDoesntHaveErrors('phone');
+
+        $this->actingAs($customer)->put(route('customer.profile.update'), [
+            'name' => $customer->name,
+            'phone' => '08111000222',
+            'address' => 'Jl. Mawar No. 1',
+        ])->assertSessionDoesntHaveErrors('phone');
+    }
 }

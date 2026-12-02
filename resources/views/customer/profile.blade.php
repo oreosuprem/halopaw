@@ -32,7 +32,7 @@
         </div>
         <div class="mb-3">
             <label class="form-label fw-semibold">Nomor HP / WhatsApp</label>
-            <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" class="form-control" required>
+            <input type="tel" name="phone" value="{{ old('phone', $user->phone) }}" class="form-control" inputmode="numeric" minlength="10" maxlength="14" pattern="08[1-9][0-9]{7,11}" title="Harus diawali 08, hanya angka, panjang 10–14 digit" required>
         </div>
         <div class="mb-3">
             <label class="form-label fw-semibold">Kota</label>

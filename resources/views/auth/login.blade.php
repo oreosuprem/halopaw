@@ -27,11 +27,11 @@
                     @csrf
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Email</label>
-                        <input type="email" name="email" value="{{ old('email') }}" class="form-control" autocomplete="off" required>
+                        <input type="email" name="email" value="{{ old('email') }}" class="form-control" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" style="background-color: #fff;" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Kata Sandi</label>
-                        @include('auth.partials.password-input', ['name' => 'password', 'placeholder' => '', 'autocomplete' => 'new-password'])
+                        @include('auth.partials.password-input', ['name' => 'password', 'placeholder' => '', 'autocomplete' => 'new-password', 'noAutofill' => true])
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <div class="form-check mb-0">
