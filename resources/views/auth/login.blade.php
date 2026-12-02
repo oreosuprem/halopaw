@@ -23,15 +23,15 @@
                     </div>
                 @endif
 
-                <form action="{{ route('login.post') }}" method="POST" autocomplete="off">
+                <form action="{{ route('login.post') }}" method="POST" id="loginForm">
                     @csrf
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Email</label>
-                        <input type="email" name="email" value="{{ old('email') }}" class="form-control" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" style="background-color: #fff;" required>
+                        <input type="email" name="email" value="{{ old('email') }}" class="form-control" autocomplete="username" readonly style="background-color: #fff;" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Kata Sandi</label>
-                        @include('auth.partials.password-input', ['name' => 'password', 'placeholder' => '', 'autocomplete' => 'new-password', 'noAutofill' => true])
+                        @include('auth.partials.password-input', ['name' => 'password', 'placeholder' => '', 'autocomplete' => 'current-password', 'noAutofill' => true])
                     </div>
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <div class="form-check mb-0">
@@ -50,4 +50,17 @@
         </div>
     </div>
 </div>
+<script>
+    (function () {
+        const form = document.getElementById('loginForm');
+        if (!form) return;
+        const unlock = () => {
+            form.querySelectorAll('input[readonly]').forEach((el) => el.removeAttribute('readonly'));
+        };
+        form.querySelectorAll('input[name="email"], input[name="password"]').forEach((el) => {
+            el.addEventListener('pointerdown', unlock, { once: true });
+            el.addEventListener('focus', unlock, { once: true });
+        });
+    })();
+</script>
 @endsection
