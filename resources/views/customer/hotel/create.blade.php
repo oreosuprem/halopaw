@@ -11,14 +11,13 @@
 <div class="row g-3 mb-4">
     @php
         $roomImages = [
-            'Standard' => 'images/facilities/hotel-standard.jpg',
-            'Deluxe AC' => 'images/facilities/hotel-deluxe.jpg',
-            'VIP Suite' => 'images/facilities/hotel-vip.jpg',
+            'Standard Room' => 'images/facilities/hotel-standard.jpg',
+            'Deluxe Room' => 'images/facilities/hotel-deluxe.jpg',
         ];
     @endphp
     @foreach($rooms as $r)
         @php($info = $availability[$r['type']] ?? ['capacity' => $r['capacity'], 'available' => $r['capacity'], 'is_full' => false])
-        <div class="col-md-4">
+        <div class="col-md-6">
             <div class="card-halopaw p-3 h-100">
                 <div class="rounded-3 overflow-hidden mb-2 position-relative" style="aspect-ratio: 4 / 3;">
                     <img src="{{ asset($roomImages[$r['type']] ?? 'images/facilities/hotel-standard.jpg') }}" alt="{{ $r['type'] }}" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">

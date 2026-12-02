@@ -101,7 +101,7 @@ class HalopawAppTest extends TestCase
         // Book Pet Hotel
         $this->actingAs($customer)->post(route('customer.hotel.store'), [
             'pet_id' => $pet->id,
-            'room_type' => 'Deluxe AC',
+            'room_type' => 'Deluxe Room',
             'check_in_date' => now()->addDays(4)->toDateString(),
             'check_out_date' => now()->addDays(6)->toDateString(),
         ])->assertRedirect(route('customer.hotel'));
@@ -506,20 +506,20 @@ class HalopawAppTest extends TestCase
             'comment' => 'Dokter sangat ramah dan teliti!',
         ])->assertSessionHas('success');
 
-        // 3. Pet Hotel VIP Suite Capacity Guard (max 2 overlapping)
+        // 3. Pet Hotel Deluxe Room Capacity Guard (max 3 overlapping)
         $inDate = now()->addDays(20)->toDateString();
         $outDate = now()->addDays(22)->toDateString();
-        for ($i = 0; $i < 2; $i++) {
+        for ($i = 0; $i < 3; $i++) {
             $this->actingAs($customer)->post(route('customer.hotel.store'), [
                 'pet_id' => $pet->id,
-                'room_type' => 'VIP Suite',
+                'room_type' => 'Deluxe Room',
                 'check_in_date' => $inDate,
                 'check_out_date' => $outDate,
             ])->assertRedirect(route('customer.hotel'));
         }
         $this->actingAs($customer)->post(route('customer.hotel.store'), [
             'pet_id' => $pet->id,
-            'room_type' => 'VIP Suite',
+            'room_type' => 'Deluxe Room',
             'check_in_date' => $inDate,
             'check_out_date' => $outDate,
         ])->assertSessionHas('error');
@@ -528,9 +528,9 @@ class HalopawAppTest extends TestCase
             'check_in' => $inDate,
             'check_out' => $outDate,
         ]))->assertStatus(200)
-           ->assertJsonPath('rooms.Standard.capacity', 5)
-           ->assertJsonPath('rooms.Deluxe AC.capacity', 3)
-           ->assertJsonPath('rooms.VIP Suite.is_full', true);
+           ->assertJsonPath('rooms.Standard Room.capacity', 5)
+           ->assertJsonPath('rooms.Deluxe Room.capacity', 3)
+           ->assertJsonPath('rooms.Deluxe Room.is_full', true);
 
         // 4. Grooming Slot Capacity Guard (max 2 per date/time across different customers)
         $gDate = now()->addDays(25)->toDateString();
