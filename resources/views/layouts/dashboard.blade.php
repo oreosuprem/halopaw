@@ -186,10 +186,6 @@
                 min-height: 44px;
             }
         }
-            .main-wrapper {
-                margin-left: 0;
-            }
-        }
     </style>
     @yield('styles')
 </head>
