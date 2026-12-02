@@ -4,11 +4,30 @@
 
 @section('head')
 <link rel="preload" as="image" href="{{ asset('images/hero-clinic.jpg') }}" fetchpriority="high">
+<style>
+    @media (max-width: 767.98px) {
+        .hp-mini-card-title {
+            font-size: 0.76rem !important;
+            line-height: 1.25;
+        }
+        .hp-mini-badge {
+            font-size: 0.65rem !important;
+        }
+        #serviceFilterTabs {
+            flex-wrap: wrap !important;
+            gap: 0.35rem !important;
+        }
+        #serviceFilterTabs .service-tab {
+            font-size: 0.72rem !important;
+            padding: 0.28rem 0.65rem !important;
+        }
+    }
+</style>
 @endsection
 
 @section('content')
-<!-- Hero Section (Halodoc Action-First Style with HALOPAW Emerald & Mint) -->
-<section class="py-4 py-lg-5" style="background: linear-gradient(135deg, #E6F7F2 0%, #F4FBF8 55%, #FFFFFF 100%); border-bottom: 1px solid #E2E8F0;">
+<!-- Hero Section (Modern Clean Healthcare with HALOPAW Emerald & Mint) -->
+<section class="py-4 py-lg-5" style="background: radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0) 45%), linear-gradient(135deg, #E8F7F2 0%, #F7FAF9 60%, #FFFFFF 100%); border-bottom: 1px solid #E5ECE9;">
     <div class="container py-lg-2">
         <div class="row align-items-center g-4 mb-4">
             <div class="col-lg-7">
@@ -19,31 +38,31 @@
                 <h1 class="hp-hero-title fw-bold mb-2 mb-lg-3">
                     Solusi Kesehatan &amp; Perawatan Hewan Terlengkap
                 </h1>
-                <p class="text-secondary mb-3 mb-lg-4 small fs-lg-6" style="max-width: 600px;">
+                <p class="text-secondary mb-3 mb-lg-4 small fs-lg-6" style="max-width: 600px; line-height: 1.65;">
                     Chat dokter hewan ber-SIP, pesan pemeriksaan klinik, vaksinasi, grooming, pet hotel, homecare, hingga belanja kebutuhan anabul di Pet Shop.
                 </p>
 
                 <!-- Unified Search Bar -->
-                <form action="{{ route('shop.index') }}" method="GET" class="hp-search-box d-flex align-items-center gap-2 mb-3" style="max-width: 620px;">
+                <form action="{{ route('shop.index') }}" method="GET" class="hp-search-box d-flex align-items-center gap-2 mb-3 shadow-sm" style="max-width: 620px;">
                     <i class="bi bi-search text-success ms-2 fs-5"></i>
                     <input type="text" name="cari" class="form-control border-0 shadow-none bg-transparent" placeholder="Cari obat, vitamin, atau pakan...">
                     <button type="submit" class="btn btn-hp-primary px-3 px-sm-4 text-nowrap" style="min-height: 44px;">Cari</button>
                 </form>
 
                 <div class="hp-pill-scroll align-items-center small">
-                    <span class="text-muted">Populer:</span>
-                    <a href="{{ route('shop.index', ['kategori' => 'obat-vitamin']) }}" class="badge rounded-pill text-bg-light border text-decoration-none text-dark px-3 py-2">Obat &amp; Vitamin</a>
-                    <a href="{{ route('customer.appointments.create', ['kategori' => 'vaksinasi']) }}" class="badge rounded-pill text-bg-light border text-decoration-none text-dark px-3 py-2">Vaksinasi</a>
-                    <a href="{{ route('customer.grooming.create') }}" class="badge rounded-pill text-bg-light border text-decoration-none text-dark px-3 py-2">Grooming</a>
-                    <a href="{{ route('customer.hotel.create') }}" class="badge rounded-pill text-bg-light border text-decoration-none text-dark px-3 py-2">Pet Hotel</a>
+                    <span class="text-muted fw-medium">Populer:</span>
+                    <a href="{{ route('shop.index', ['kategori' => 'obat-vitamin']) }}" class="badge rounded-pill bg-white border text-decoration-none text-dark px-3 py-2 shadow-xs">Obat &amp; Vitamin</a>
+                    <a href="{{ route('customer.appointments.create', ['kategori' => 'vaksinasi']) }}" class="badge rounded-pill bg-white border text-decoration-none text-dark px-3 py-2 shadow-xs">Vaksinasi</a>
+                    <a href="{{ route('customer.grooming.create') }}" class="badge rounded-pill bg-white border text-decoration-none text-dark px-3 py-2 shadow-xs">Grooming</a>
+                    <a href="{{ route('customer.hotel.create') }}" class="badge rounded-pill bg-white border text-decoration-none text-dark px-3 py-2 shadow-xs">Pet Hotel</a>
                 </div>
             </div>
 
             <div class="col-lg-5 d-none d-md-block">
-                <div class="card border-0 shadow-sm p-3 bg-white" style="border-radius: 20px;">
+                <div class="card border-0 p-2 bg-white" style="border-radius: 22px; box-shadow: 0 18px 40px rgba(15, 76, 58, 0.1);">
                     <div class="position-relative overflow-hidden rounded-4">
-                        <img src="{{ asset('images/hero-clinic.jpg') }}" alt="Dokter Hewan HALOPAW Memeriksa Kucing dan Anjing" class="img-fluid w-100 d-block" fetchpriority="high" decoding="async" style="height: 255px; object-fit: cover;">
-                        <div class="position-absolute bottom-0 start-0 end-0 p-3" style="background: linear-gradient(transparent, rgba(15,76,58,0.86));">
+                        <img src="{{ asset('images/hero-clinic.jpg') }}" alt="Dokter Hewan HALOPAW Memeriksa Kucing dan Anjing" class="img-fluid w-100 d-block" fetchpriority="high" decoding="async" style="height: 265px; object-fit: cover;">
+                        <div class="position-absolute bottom-0 start-0 end-0 p-3" style="background: linear-gradient(transparent, rgba(15,76,58,0.88));">
                             <div class="d-flex justify-content-between align-items-center text-white small">
                                 <span><i class="bi bi-circle-fill text-success me-1" style="font-size: 0.55rem;"></i>Dokter Siap Melayani</span>
                                 <span class="fw-semibold">08:00 – 20:00 WIB</span>
@@ -133,19 +152,19 @@
             <h2 class="fw-bold" style="color: #0F4C3A;">Hewan Peliharaan yang Kami Tangani</h2>
             <p class="text-muted mb-0">Perawatan disesuaikan dengan ras, usia, dan kondisi medis masing-masing hewan.</p>
         </div>
-        <div class="row g-4 justify-content-center">
+        <div class="row g-2 g-md-4 justify-content-center">
             @foreach([
                 ['img' => 'images/pet-cat.jpg', 'name' => 'Kucing', 'desc' => 'Persia, Scottish Fold, British Shorthair, Domestik, dan ras lainnya.'],
                 ['img' => 'images/pet-dog.jpg', 'name' => 'Anjing', 'desc' => 'Golden Retriever, Toy Poodle, Pomeranian, Husky, hingga ras kecil & besar.'],
                 ['img' => 'images/pet-rabbit.jpg', 'name' => 'Kelinci & Hewan Kecil', 'desc' => 'Perawatan gigi, pencernaan, dan nutrisi untuk kelinci, hamster, dan hewan kecil lainnya.'],
             ] as $petType)
-                <div class="col-md-4">
-                    <div class="card-hp p-3 h-100 text-center">
-                        <div class="rounded-3 overflow-hidden mb-3 d-flex align-items-center justify-content-center" style="aspect-ratio: 1 / 1; background-color: #E2EDE9;">
+                <div class="col-4">
+                    <div class="card-hp p-2 p-md-3 h-100 text-center">
+                        <div class="rounded-3 overflow-hidden mb-2 mb-md-3 d-flex align-items-center justify-content-center" style="aspect-ratio: 1 / 1; background-color: #E2EDE9;">
                             <img src="{{ asset($petType['img']) }}" alt="{{ $petType['name'] }}" loading="lazy" decoding="async" class="w-100 h-100 d-block" style="object-fit: contain; object-position: center center;">
                         </div>
-                        <h5 class="fw-bold mb-2">{{ $petType['name'] }}</h5>
-                        <p class="small text-muted mb-0">{{ $petType['desc'] }}</p>
+                        <h5 class="fw-bold mb-0 mb-md-2 hp-mini-card-title">{{ $petType['name'] }}</h5>
+                        <p class="small text-muted mb-0 d-none d-md-block">{{ $petType['desc'] }}</p>
                     </div>
                 </div>
             @endforeach
@@ -154,43 +173,43 @@
 </section>
 
 <!-- Layanan Utama HALOPAW + Filter Tab + Simulasi Pet Hotel -->
-<section class="py-5 bg-light">
+<section class="py-5" style="background-color: #F3F8F6;">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
             <div>
                 <h2 class="fw-bold mb-1" style="color: #0F4C3A;">Layanan Kesehatan &amp; Perawatan</h2>
-                <p class="text-muted mb-0">Filter kategori layanan di bawah atau buka halaman layanan lengkap.</p>
+                <p class="text-muted small mb-0">Filter kategori layanan di bawah atau buka halaman layanan lengkap.</p>
             </div>
-            <a href="{{ route('services') }}" class="btn btn-hp-outline">Lihat Semua Layanan</a>
+            <a href="{{ route('services') }}" class="btn btn-sm btn-hp-outline rounded-pill px-3 py-1">Semua Layanan <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
 
         <!-- Tab Filter Kategori -->
-        <div class="hp-pill-scroll mb-4" id="serviceFilterTabs">
-            <button type="button" class="btn btn-sm btn-hp-primary service-tab active" data-filter="all">Semua</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary service-tab" data-filter="medis">Klinik, Vaksin, Steril &amp; Scaling</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary service-tab" data-filter="grooming">Grooming</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary service-tab" data-filter="pet_hotel">Pet Hotel</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary service-tab" data-filter="homecare">Homecare</button>
+        <div class="hp-pill-scroll mb-3 mb-md-4" id="serviceFilterTabs">
+            <button type="button" class="btn btn-sm rounded-pill btn-hp-primary service-tab active" data-filter="all">Semua</button>
+            <button type="button" class="btn btn-sm rounded-pill btn-outline-secondary service-tab" data-filter="medis">Klinik &amp; Vaksin</button>
+            <button type="button" class="btn btn-sm rounded-pill btn-outline-secondary service-tab" data-filter="grooming">Grooming</button>
+            <button type="button" class="btn btn-sm rounded-pill btn-outline-secondary service-tab" data-filter="pet_hotel">Pet Hotel</button>
+            <button type="button" class="btn btn-sm rounded-pill btn-outline-secondary service-tab" data-filter="homecare">Homecare</button>
         </div>
 
-        <div class="row g-4" id="servicesGrid">
+        <div class="row g-2 g-md-4" id="servicesGrid">
             @foreach($services as $svc)
                 @php
                     $group = in_array($svc->category, ['pemeriksaan', 'vaksinasi', 'steril', 'scaling']) ? 'medis' : $svc->category;
                 @endphp
-                <div class="col-md-6 col-lg-4 service-card-item" data-group="{{ $group }}">
-                    <div class="card-hp p-4 h-100 d-flex flex-column justify-content-between">
+                <div class="col-6 col-md-6 col-lg-4 service-card-item" data-group="{{ $group }}">
+                    <div class="card-hp p-2 p-sm-3 p-md-4 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <div class="d-flex justify-content-between align-items-start mb-3">
-                                <span class="brand-badge"><i class="bi {{ $svc->icon }}"></i></span>
-                                <span class="badge text-bg-light border text-capitalize">{{ str_replace('_', ' ', $svc->category) }}</span>
+                            <div class="d-flex justify-content-between align-items-start gap-1 mb-2 mb-md-3">
+                                <span class="brand-badge" style="width: 34px; height: 34px; font-size: 0.95rem;"><i class="bi {{ $svc->icon }}"></i></span>
+                                <span class="badge text-bg-light border text-capitalize" style="font-size: 0.64rem;">{{ str_replace('_', ' ', $svc->category) }}</span>
                             </div>
-                            <h5 class="fw-bold mb-2">{{ $svc->name }}</h5>
-                            <p class="small text-muted">{{ $svc->description }}</p>
+                            <h5 class="fw-bold mb-1 mb-md-2 hp-mini-card-title">{{ $svc->name }}</h5>
+                            <p class="small text-muted d-none d-md-block">{{ $svc->description }}</p>
                         </div>
-                        <div class="pt-3 border-top d-flex justify-content-between align-items-center">
-                            <span class="fw-bold text-success">Rp{{ number_format($svc->price, 0, ',', '.') }}</span>
-                            <a href="{{ route('services') }}" class="btn btn-sm btn-hp-primary">Pesan Layanan</a>
+                        <div class="pt-2 pt-md-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                            <span class="fw-bold text-success small fs-md-6">Rp{{ number_format($svc->price, 0, ',', '.') }}</span>
+                            <a href="{{ route('services') }}" class="btn btn-sm btn-hp-primary py-1 px-2 px-md-3" style="font-size: 0.75rem;">Pesan</a>
                         </div>
                     </div>
                 </div>
@@ -206,26 +225,26 @@
             <h2 class="fw-bold" style="color: #0F4C3A;">Cara Mudah Menggunakan HALOPAW</h2>
             <p class="text-muted mb-0">Semua riwayat booking, chat dokter, dan transaksi tercatat otomatis.</p>
         </div>
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card-hp p-4 h-100">
-                    <span class="badge bg-success mb-3 px-3 py-2">Langkah 1</span>
-                    <h5 class="fw-bold mb-2">Daftar &amp; Lengkapi Profil Hewan</h5>
-                    <p class="small text-muted mb-0">Buat akun pelanggan dan simpan data kucing/anjing Anda termasuk berat badan dan catatan alergi.</p>
+        <div class="row g-2 g-md-4">
+            <div class="col-4">
+                <div class="card-hp p-2 p-md-4 h-100 text-center text-md-start">
+                    <span class="badge bg-success mb-2 mb-md-3 px-2 px-md-3 py-1 py-md-2 hp-mini-badge">Langkah 1</span>
+                    <h5 class="fw-bold mb-0 mb-md-2 hp-mini-card-title">Daftar &amp; Lengkapi Profil Hewan</h5>
+                    <p class="small text-muted mb-0 d-none d-md-block">Buat akun pelanggan dan simpan data kucing/anjing Anda termasuk berat badan dan catatan alergi.</p>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card-hp p-4 h-100">
-                    <span class="badge bg-success mb-3 px-3 py-2">Langkah 2</span>
-                    <h5 class="fw-bold mb-2">Booking Layanan atau Chat Dokter</h5>
-                    <p class="small text-muted mb-0">Pilih janji temu klinik, vaksin/steril/scaling, grooming, pet hotel, homecare, atau chat dokter dengan foto.</p>
+            <div class="col-4">
+                <div class="card-hp p-2 p-md-4 h-100 text-center text-md-start">
+                    <span class="badge bg-success mb-2 mb-md-3 px-2 px-md-3 py-1 py-md-2 hp-mini-badge">Langkah 2</span>
+                    <h5 class="fw-bold mb-0 mb-md-2 hp-mini-card-title">Booking Layanan atau Chat Dokter</h5>
+                    <p class="small text-muted mb-0 d-none d-md-block">Pilih janji temu klinik, vaksin/steril/scaling, grooming, pet hotel, homecare, atau chat dokter dengan foto.</p>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card-hp p-4 h-100">
-                    <span class="badge bg-success mb-3 px-3 py-2">Langkah 3</span>
-                    <h5 class="fw-bold mb-2">Pantau Notifikasi &amp; Rekam Medis</h5>
-                    <p class="small text-muted mb-0">Terima notifikasi status booking secara langsung dan akses riwayat medis serta pesanan Pet Shop kapan saja.</p>
+            <div class="col-4">
+                <div class="card-hp p-2 p-md-4 h-100 text-center text-md-start">
+                    <span class="badge bg-success mb-2 mb-md-3 px-2 px-md-3 py-1 py-md-2 hp-mini-badge">Langkah 3</span>
+                    <h5 class="fw-bold mb-0 mb-md-2 hp-mini-card-title">Pantau Notifikasi &amp; Rekam Medis</h5>
+                    <p class="small text-muted mb-0 d-none d-md-block">Terima notifikasi status booking secara langsung dan akses riwayat medis serta pesanan Pet Shop kapan saja.</p>
                 </div>
             </div>
         </div>
@@ -233,42 +252,42 @@
 </section>
 
 <!-- Tim Dokter Hewan -->
-<section class="py-5 bg-light">
+<section class="py-5" style="background-color: #F3F8F6;">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 mb-md-4 gap-2">
             <div>
                 <h2 class="fw-bold mb-1" style="color: #0F4C3A;">Tim Dokter Hewan Kami</h2>
-                <p class="text-muted mb-0">Konsultasi online via chat atau buat janji pemeriksaan langsung bersama dokter pilihan Anda.</p>
+                <p class="text-muted small mb-0">Konsultasi online via chat atau buat janji pemeriksaan langsung bersama dokter pilihan Anda.</p>
             </div>
-            <a href="{{ route('doctors') }}" class="btn btn-hp-outline">Lihat Jadwal Dokter</a>
+            <a href="{{ route('doctors') }}" class="btn btn-sm btn-hp-outline rounded-pill px-3 py-1">Lihat Jadwal Dokter</a>
         </div>
-        <div class="row g-3 g-md-4 hp-mobile-shelf">
+        <div class="row g-3 g-md-4 {{ $doctors->count() > 1 ? 'hp-mobile-shelf' : '' }}">
             @foreach($doctors as $doc)
-                <div class="col-md-4">
-                    <div class="card-hp p-4 h-100 d-flex flex-column justify-content-between">
+                <div class="{{ $doctors->count() === 1 ? 'col-12 col-md-8 col-lg-5' : 'col-md-4' }}">
+                    <div class="card-hp p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
                         <div>
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 @if($doc->avatar)
-                                    <img src="{{ asset($doc->avatar) }}" alt="{{ $doc->name }}" loading="lazy" decoding="async" class="rounded-circle flex-shrink-0 border border-2 border-success-subtle bg-white" style="width: 76px; height: 76px; object-fit: contain; object-position: center center;">
+                                    <img src="{{ asset($doc->avatar) }}" alt="{{ $doc->name }}" loading="lazy" decoding="async" class="rounded-circle flex-shrink-0 border border-2 border-success-subtle bg-white" style="width: 72px; height: 72px; object-fit: contain; object-position: center center;">
                                 @else
                                     <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white flex-shrink-0" style="width: 72px; height: 72px; background-color: #0F4C3A; font-size: 1.15rem;">
                                         {{ substr($doc->name, 0, 2) }}
                                     </div>
                                 @endif
                                 <div>
-                                    <h5 class="fw-bold mb-0">{{ $doc->name }}</h5>
-                                    <small class="text-success fw-semibold">{{ $doc->doctorProfile?->specialization }}</small>
+                                    <h5 class="fw-bold mb-1">{{ $doc->name }}</h5>
+                                    <div class="small text-success fw-semibold lh-sm">{{ $doc->doctorProfile?->specialization }}</div>
                                 </div>
                             </div>
                             <p class="small text-muted mb-3">{{ $doc->doctorProfile?->bio }}</p>
-                            <div class="small text-secondary mb-3">
+                            <div class="small text-secondary d-flex flex-column gap-1 mb-3">
                                 <div><i class="bi bi-calendar3 me-2 text-success"></i>{{ $doc->doctorProfile?->schedule_days }} ({{ $doc->doctorProfile?->schedule_hours }})</div>
                                 <div><i class="bi bi-award me-2 text-success"></i>Pengalaman {{ $doc->doctorProfile?->experience_years }} tahun</div>
                             </div>
                         </div>
                         <div class="d-flex gap-2">
-                            <a href="{{ route('customer.consultations.create') }}" class="btn btn-sm btn-hp-mint flex-fill">Chat Konsultasi</a>
-                            <a href="{{ route('customer.appointments.create') }}" class="btn btn-sm btn-hp-outline flex-fill">Buat Janji</a>
+                            <a href="{{ route('customer.consultations.create') }}" class="btn btn-sm btn-hp-mint flex-fill py-2 text-nowrap">Chat Konsultasi</a>
+                            <a href="{{ route('customer.appointments.create') }}" class="btn btn-sm btn-hp-outline flex-fill py-2 text-nowrap">Buat Janji</a>
                         </div>
                     </div>
                 </div>
@@ -280,14 +299,14 @@
 <!-- Pet Shop & Promo -->
 <section class="py-5">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 mb-md-4 gap-2">
             <div>
                 <h2 class="fw-bold mb-1" style="color: #0F4C3A;">Produk Pilihan Pet Shop</h2>
-                <p class="text-muted mb-0">Makanan, snack, obat, vitamin, dan perlengkapan harian hewan.</p>
+                <p class="text-muted small mb-0">Makanan, snack, obat, vitamin, dan perlengkapan harian hewan.</p>
             </div>
-            <a href="{{ route('shop.index') }}" class="btn btn-hp-outline">Buka Katalog Pet Shop</a>
+            <a href="{{ route('shop.index') }}" class="btn btn-sm btn-hp-outline rounded-pill px-3 py-1">Buka Katalog <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
-        <div class="row g-3 g-md-4 mb-5 hp-mobile-shelf hp-shelf-compact">
+        <div class="row g-2 g-md-4 mb-5">
             @php
                 $svgMap = [
                     'makanan-hewan' => 'images/prod-food.svg',
@@ -298,19 +317,19 @@
             @endphp
             @foreach($products as $product)
                 @php $fallbackSvg = $svgMap[$product->category?->slug] ?? 'images/prod-food.svg'; @endphp
-                <div class="col-md-6 col-lg-3">
-                    <div class="card-hp p-3 h-100 d-flex flex-column justify-content-between">
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="card-hp p-2 p-md-3 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <div class="rounded-3 d-flex align-items-center justify-content-center mb-3 overflow-hidden border p-2" style="height: 170px; background-color: #FFFFFF;">
-                                <img src="{{ asset($product->image ?: $fallbackSvg) }}" alt="{{ $product->name }}" loading="lazy" decoding="async" class="img-fluid" style="max-height: 150px; object-fit: contain;">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center mb-2 mb-md-3 overflow-hidden border p-2" style="aspect-ratio: 1 / 1; background-color: #FAFDFC;">
+                                <img src="{{ asset($product->image ?: $fallbackSvg) }}" alt="{{ $product->name }}" loading="lazy" decoding="async" class="img-fluid h-100" style="object-fit: contain;">
                             </div>
-                            <span class="badge bg-light text-dark border mb-1">{{ $product->category?->name }}</span>
-                            <h6 class="fw-bold mb-1">{{ $product->name }}</h6>
-                            <p class="small text-muted mb-2">{{ Str::limit($product->description, 60) }}</p>
+                            <span class="badge bg-light text-dark border mb-1" style="font-size: 0.64rem;">{{ $product->category?->name }}</span>
+                            <h6 class="fw-bold mb-1 hp-mini-card-title">{{ $product->name }}</h6>
+                            <p class="small text-muted mb-2 d-none d-md-block">{{ Str::limit($product->description, 60) }}</p>
                         </div>
                         <div>
-                            <div class="fw-bold text-success mb-2">Rp{{ number_format($product->price, 0, ',', '.') }}</div>
-                            <a href="{{ route('shop.show', $product->slug) }}" class="btn btn-sm btn-hp-primary w-100">Lihat Detail</a>
+                            <div class="fw-bold text-success small fs-md-6 mb-2">Rp{{ number_format($product->price, 0, ',', '.') }}</div>
+                            <a href="{{ route('shop.show', $product->slug) }}" class="btn btn-sm btn-hp-primary w-100 py-1" style="font-size: 0.76rem;">Lihat Detail</a>
                         </div>
                     </div>
                 </div>
@@ -319,19 +338,19 @@
 
         @if($promotions->isNotEmpty())
             <h3 class="fw-bold mb-3" style="color: #0F4C3A;">Promo &amp; Voucher Aktif</h3>
-            <div class="row g-3 g-md-4 hp-mobile-shelf">
+            <div class="row g-2 g-md-4">
                 @foreach($promotions as $promo)
-                    <div class="col-md-4">
-                        <div class="card-hp p-4 h-100 d-flex flex-column justify-content-between" style="background: #F8FAFC;">
+                    <div class="col-6 col-md-4">
+                        <div class="card-hp p-2 p-sm-3 p-md-4 h-100 d-flex flex-column justify-content-between" style="background: #F8FAFC;">
                             <div>
-                                <span class="badge bg-success mb-2">{{ $promo->badge_text }}</span>
-                                <h5 class="fw-bold mb-2">{{ $promo->title }}</h5>
-                                <p class="small text-muted">{{ $promo->description }}</p>
+                                <span class="badge bg-success mb-2 hp-mini-badge">{{ $promo->badge_text }}</span>
+                                <h5 class="fw-bold mb-1 mb-md-2 hp-mini-card-title">{{ $promo->title }}</h5>
+                                <p class="small text-muted d-none d-md-block">{{ $promo->description }}</p>
                             </div>
-                            <div class="pt-3 border-top d-flex justify-content-between align-items-center small">
-                                <span>Kode: <strong class="text-dark">{{ $promo->code }}</strong></span>
-                                <button type="button" class="btn btn-sm btn-outline-success copy-promo-btn" data-code="{{ $promo->code }}">
-                                    <i class="bi bi-clipboard me-1"></i>Salin Kode
+                            <div class="pt-2 pt-md-3 border-top d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 small">
+                                <span style="font-size: 0.74rem;">Kode: <strong class="text-dark">{{ $promo->code }}</strong></span>
+                                <button type="button" class="btn btn-sm btn-outline-success py-1 px-2 text-nowrap copy-promo-btn" data-code="{{ $promo->code }}" style="font-size: 0.72rem;">
+                                    <i class="bi bi-clipboard me-1"></i>Salin
                                 </button>
                             </div>
                         </div>
@@ -345,32 +364,32 @@
 @if(($articles ?? collect())->isNotEmpty())
 <section class="py-5 border-top bg-white">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 mb-md-4 gap-2">
             <div>
                 <h2 class="fw-bold mb-1" style="color: #0F4C3A;">Baca Artikel Kesehatan Hewan</h2>
-                <p class="text-muted mb-0">Panduan perawatan kucing, anjing, dan kelinci langsung dari dokter HALOPAW.</p>
+                <p class="text-muted small mb-0">Panduan perawatan kucing, anjing, dan kelinci langsung dari dokter HALOPAW.</p>
             </div>
-            <a href="{{ route('articles.index') }}" class="btn btn-hp-outline">Lihat Semua Artikel</a>
+            <a href="{{ route('articles.index') }}" class="btn btn-sm btn-hp-outline rounded-pill px-3 py-1">Semua Artikel <i class="bi bi-arrow-right ms-1"></i></a>
         </div>
-        <div class="row g-3 g-md-4 hp-mobile-shelf">
+        <div class="row g-2 g-md-4">
             @foreach($articles as $art)
-                <div class="col-md-4">
-                    <div class="card-hp p-4 h-100 d-flex flex-column justify-content-between">
+                <div class="col-6 col-md-4">
+                    <div class="card-hp p-2 p-sm-3 p-md-4 h-100 d-flex flex-column justify-content-between">
                         <div>
                             <div class="d-flex flex-wrap gap-1 mb-2">
-                                <span class="badge bg-success-subtle text-success">{{ $art->category }}</span>
+                                <span class="badge bg-success-subtle text-success hp-mini-badge">{{ $art->category }}</span>
                                 @if($art->target_species)
-                                    <span class="badge bg-info-subtle text-info">{{ $art->target_species }}</span>
+                                    <span class="badge bg-info-subtle text-info hp-mini-badge d-none d-sm-inline-block">{{ $art->target_species }}</span>
                                 @endif
                             </div>
-                            <h5 class="fw-bold mb-2">
+                            <h5 class="fw-bold mb-1 mb-md-2 hp-mini-card-title">
                                 <a href="{{ route('articles.show', $art->slug) }}" class="text-decoration-none text-dark">{{ $art->title }}</a>
                             </h5>
-                            <p class="small text-muted mb-0">{{ Str::limit($art->summary, 110) }}</p>
+                            <p class="small text-muted mb-0 d-none d-md-block">{{ Str::limit($art->summary, 110) }}</p>
                         </div>
-                        <div class="pt-3 mt-3 border-top d-flex justify-content-between align-items-center small">
-                            <span class="text-muted">{{ $art->author?->name ?? 'Tim Dokter' }}</span>
-                            <a href="{{ route('articles.show', $art->slug) }}" class="fw-bold text-success text-decoration-none">Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i></a>
+                        <div class="pt-2 pt-md-3 mt-2 mt-md-3 border-top d-flex justify-content-between align-items-center gap-1" style="font-size: 0.74rem;">
+                            <span class="text-muted text-truncate">{{ $art->author?->name ?? 'Tim Dokter' }}</span>
+                            <a href="{{ route('articles.show', $art->slug) }}" class="fw-bold text-success text-decoration-none text-nowrap">Baca <i class="bi bi-arrow-right ms-1"></i></a>
                         </div>
                     </div>
                 </div>
@@ -381,7 +400,7 @@
 @endif
 
 <!-- Testimoni & Peta Klinik -->
-<section class="py-5 bg-light">
+<section class="py-5" style="background-color: #F3F8F6;">
     <div class="container">
         <div class="row g-4">
             <div class="col-lg-6">
@@ -405,19 +424,32 @@
             </div>
             <div class="col-lg-6">
                 <h2 class="fw-bold mb-3" style="color: #0F4C3A;">Lokasi Klinik HALOPAW</h2>
-                <div class="card-hp p-3 h-100">
-                    <div class="ratio ratio-16x9 rounded-3 overflow-hidden mb-3">
+                <div class="card-hp p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+                    <div class="ratio ratio-16x9 rounded-4 overflow-hidden border position-relative mb-3 bg-light">
                         <iframe
-                            src="https://www.openstreetmap.org/export/embed.html?bbox=106.827%2C-6.384%2C106.835%2C-6.376&amp;layer=mapnik&amp;marker=-6.3799616%2C106.8310735"
+                            src="https://maps.google.com/maps?q=-6.3799616,106.8310735&amp;z=16&amp;hl=id&amp;output=embed"
                             style="border:0;"
                             loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
                             title="Peta Lokasi Klinik HALOPAW">
                         </iframe>
+                        <span class="position-absolute top-0 start-0 m-3 badge rounded-pill bg-white text-dark shadow-sm border px-3 py-2 d-inline-flex align-items-center gap-2" style="width: auto; height: auto; pointer-events: none;">
+                            <span class="rounded-circle bg-success d-inline-block" style="width: 8px; height: 8px;"></span>
+                            <span class="fw-semibold" style="font-size: 0.74rem; color: #0F4C3A;">Buka Setiap Hari &bull; 08:00–20:00 WIB</span>
+                        </span>
                     </div>
-                    <div class="small text-secondary d-flex flex-wrap justify-content-between align-items-center gap-2">
-                        <span><i class="bi bi-geo-alt-fill text-success me-1"></i>Jl. Margonda No. 262, Kemiri Muka, Kec. Beji, Kota Depok, Jawa Barat 16432</span>
-                        <a href="https://maps.app.goo.gl/LQXZV7inJJWzVEWS8" target="_blank" rel="noopener" class="btn btn-sm btn-outline-success">
-                            <i class="bi bi-map me-1"></i>Buka di Google Maps
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-1">
+                        <div class="d-flex align-items-start gap-2" style="max-width: 360px;">
+                            <span class="rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background-color: #E6F7F2; color: #0F4C3A;">
+                                <i class="bi bi-geo-alt-fill"></i>
+                            </span>
+                            <div>
+                                <div class="fw-bold small" style="color: #0F4C3A;">Klinik Utama HALOPAW Depok</div>
+                                <div class="text-muted" style="font-size: 0.8rem;">Jl. Margonda No. 262, Kemiri Muka, Kec. Beji, Kota Depok, Jawa Barat 16432</div>
+                            </div>
+                        </div>
+                        <a href="https://maps.app.goo.gl/LQXZV7inJJWzVEWS8" target="_blank" rel="noopener" class="btn btn-sm btn-hp-primary rounded-pill px-3 py-2 text-nowrap">
+                            <i class="bi bi-compass me-1"></i>Petunjuk Arah
                         </a>
                     </div>
                 </div>
