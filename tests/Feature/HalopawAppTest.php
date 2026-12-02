@@ -187,8 +187,41 @@ class HalopawAppTest extends TestCase
         $owner = User::where('role', 'super_admin')->first();
         $pet = Pet::where('user_id', $customer->id)->firstOrFail();
         $product = Product::firstOrFail();
-        $order = \App\Models\Order::where('user_id', $customer->id)->firstOrFail();
-        $hotel = \App\Models\PetHotel::where('user_id', $customer->id)->firstOrFail();
+        $order = \App\Models\Order::create([
+            'order_number' => 'ORD-TEST-001',
+            'user_id' => $customer->id,
+            'subtotal' => $product->price,
+            'shipping_fee' => 15000,
+            'discount_amount' => 0,
+            'total_amount' => $product->price + 15000,
+            'shipping_name' => $customer->name,
+            'shipping_phone' => $customer->phone,
+            'shipping_address' => $customer->address,
+            'shipping_city' => $customer->city,
+            'payment_method' => 'Transfer Bank',
+            'payment_status' => 'paid',
+            'status' => 'processing',
+        ]);
+        \App\Models\OrderItem::create([
+            'order_id' => $order->id,
+            'product_id' => $product->id,
+            'product_name' => $product->name,
+            'price' => $product->price,
+            'quantity' => 1,
+            'subtotal' => $product->price,
+        ]);
+        $hotel = \App\Models\PetHotel::create([
+            'booking_code' => 'HTL-TEST-001',
+            'user_id' => $customer->id,
+            'pet_id' => $pet->id,
+            'room_type' => 'Deluxe Room',
+            'check_in_date' => now()->addDays(5)->toDateString(),
+            'check_out_date' => now()->addDays(7)->toDateString(),
+            'nights' => 2,
+            'price_per_night' => 125000,
+            'total_fee' => 250000,
+            'status' => 'confirmed',
+        ]);
 
         // 1. Vaccine Card & Order Invoice
         $this->actingAs($customer)->get(route('customer.pets.vaccine-card', $pet->id))->assertStatus(200)->assertSee('KARTU VAKSINASI');
@@ -342,7 +375,17 @@ class HalopawAppTest extends TestCase
         $this->assertSame('Miku Martineau Updated', $admin->fresh()->name);
 
         // 3. Reschedule Appointment & Daily Queue
-        $apt = \App\Models\Appointment::where('user_id', $customer->id)->firstOrFail();
+        $apt = \App\Models\Appointment::create([
+            'booking_code' => 'APT-TEST-001',
+            'user_id' => $customer->id,
+            'pet_id' => $pet->id,
+            'doctor_id' => $doctor->id,
+            'service_type' => 'Vaksinasi',
+            'appointment_date' => now()->addDays(2)->toDateString(),
+            'appointment_time' => '10:00',
+            'total_fee' => 185000,
+            'status' => 'confirmed',
+        ]);
         $today = now()->toDateString();
         $this->actingAs($customer)->post(route('customer.booking.reschedule', ['appointment', $apt->id]), [
             'new_date' => $today,
@@ -400,7 +443,19 @@ class HalopawAppTest extends TestCase
     {
         $customer = User::where('role', 'customer')->firstOrFail();
         $admin = User::where('role', 'admin')->firstOrFail();
-        $hotel = \App\Models\PetHotel::where('user_id', $customer->id)->firstOrFail();
+        $pet = Pet::where('user_id', $customer->id)->firstOrFail();
+        $hotel = \App\Models\PetHotel::create([
+            'booking_code' => 'HTL-PAY-001',
+            'user_id' => $customer->id,
+            'pet_id' => $pet->id,
+            'room_type' => 'Deluxe Room',
+            'check_in_date' => now()->addDays(6)->toDateString(),
+            'check_out_date' => now()->addDays(8)->toDateString(),
+            'nights' => 2,
+            'price_per_night' => 125000,
+            'total_fee' => 250000,
+            'status' => 'pending',
+        ]);
 
         // 1. Payment Instruction page & Instant full payment simulation
         $this->actingAs($customer)->get(route('payment.show', ['hotel', $hotel->id]))
@@ -427,7 +482,16 @@ class HalopawAppTest extends TestCase
 
         // 3. Midtrans Webhook Signature Verification
         config(['services.midtrans.server_key' => 'test-midtrans-key']);
-        $grooming = \App\Models\GroomingBooking::where('user_id', $customer->id)->firstOrFail();
+        $grooming = \App\Models\GroomingBooking::create([
+            'booking_code' => 'GRM-PAY-001',
+            'user_id' => $customer->id,
+            'pet_id' => $pet->id,
+            'package_name' => 'Full Grooming & Styling',
+            'booking_date' => now()->addDays(4)->toDateString(),
+            'booking_time' => '13:00',
+            'total_fee' => 145000,
+            'status' => 'pending',
+        ]);
         $gross = (string) $grooming->total_fee . '.00';
         $sig = hash('sha512', $grooming->booking_code . '200' . $gross . 'test-midtrans-key');
 
@@ -536,6 +600,23 @@ class HalopawAppTest extends TestCase
         $gDate = now()->addDays(25)->toDateString();
         $gService = ClinicService::where('category', 'grooming')->firstOrFail();
         $groomingCustomers = User::where('role', 'customer')->has('pets')->take(3)->get();
+        while ($groomingCustomers->count() < 3) {
+            $idx = $groomingCustomers->count() + 1;
+            $extraUser = User::forceCreate([
+                'name' => 'Test Customer ' . $idx,
+                'email' => "groomcust{$idx}@example.com",
+                'password' => bcrypt('password'),
+                'role' => 'customer',
+                'is_active' => true,
+                'phone' => '08123456789' . $idx,
+            ]);
+            Pet::create([
+                'user_id' => $extraUser->id,
+                'name' => 'Pet ' . $idx,
+                'species' => 'Kucing',
+            ]);
+            $groomingCustomers->push($extraUser);
+        }
         for ($i = 0; $i < 2; $i++) {
             $c = $groomingCustomers[$i];
             $cPet = Pet::where('user_id', $c->id)->firstOrFail();
@@ -562,23 +643,35 @@ class HalopawAppTest extends TestCase
 
         $this->actingAs($admin)->get(route('admin.payments.csv'))->assertStatus(200);
 
-        // 6. Schedule-based Doctor Availability Filtering (Sunday excludes drh. Arthur Morgan 'Senin - Sabtu')
+        // 6. Schedule-based Doctor Availability Filtering (Sunday excludes drh. Aero 'Senin - Sabtu')
         $sunday = now()->next(\Carbon\Carbon::SUNDAY)->toDateString();
         $this->actingAs($customer)->getJson(route('customer.doctors.available', ['date' => $sunday]))
             ->assertStatus(200)
             ->assertJsonPath('day_name', 'Minggu')
-            ->assertJsonMissing(['name' => 'drh. Arthur Morgan'])
-            ->assertJsonFragment(['name' => 'drh. Jason Duval']);
+            ->assertJsonMissing(['name' => 'drh. Aero']);
 
-        // Category-based Doctor Filtering (Steril/Scaling matches drh. Jason Duval)
+        // Available on Wednesday for drh. Aero
         $wednesday = now()->next(\Carbon\Carbon::WEDNESDAY)->toDateString();
-        $this->actingAs($customer)->getJson(route('customer.doctors.available', ['date' => $wednesday, 'category' => 'steril']))
+        $this->actingAs($customer)->getJson(route('customer.doctors.available', ['date' => $wednesday, 'category' => 'pemeriksaan']))
             ->assertStatus(200)
-            ->assertJsonFragment(['name' => 'drh. Jason Duval'])
-            ->assertJsonMissing(['name' => 'drh. Arthur Morgan']);
+            ->assertJsonFragment(['name' => 'drh. Aero']);
 
         // 7. Admin Orders Search, Auto-Generated Tracking Number (J&T / JNE) & Customer View
-        $shopOrder = \App\Models\Order::firstOrFail();
+        $shopOrder = \App\Models\Order::first() ?? \App\Models\Order::create([
+            'order_number' => 'ORD-ADMIN-001',
+            'user_id' => $customer->id,
+            'subtotal' => 150000,
+            'shipping_fee' => 15000,
+            'discount_amount' => 0,
+            'total_amount' => 165000,
+            'shipping_name' => $customer->name,
+            'shipping_phone' => $customer->phone,
+            'shipping_address' => $customer->address,
+            'shipping_city' => $customer->city,
+            'payment_method' => 'Transfer Bank',
+            'payment_status' => 'paid',
+            'status' => 'processing',
+        ]);
         $this->actingAs($admin)->patch(route('admin.orders.status', $shopOrder->id), [
             'payment_status' => 'paid',
             'status' => 'shipped',
@@ -651,6 +744,33 @@ class HalopawAppTest extends TestCase
             ->assertSee('Top 5 Produk Pet Shop Terlaris');
 
         // 4. Interactive Customer History
+        \App\Models\Appointment::create([
+            'booking_code' => 'APT-HIST-001',
+            'user_id' => $customer->id,
+            'pet_id' => $pet->id,
+            'doctor_id' => $doctor->id,
+            'service_type' => 'Pemeriksaan Kesehatan Umum',
+            'appointment_date' => now()->addDays(3)->toDateString(),
+            'appointment_time' => '11:00',
+            'total_fee' => 100000,
+            'status' => 'confirmed',
+            'payment_status' => 'paid',
+        ]);
+        \App\Models\Order::create([
+            'order_number' => 'ORD-HIST-001',
+            'user_id' => $customer->id,
+            'subtotal' => $product->price,
+            'shipping_fee' => 15000,
+            'discount_amount' => 0,
+            'total_amount' => $product->price + 15000,
+            'shipping_name' => $customer->name,
+            'shipping_phone' => $customer->phone,
+            'shipping_address' => $customer->address,
+            'shipping_city' => $customer->city,
+            'payment_method' => 'Transfer Bank',
+            'payment_status' => 'paid',
+            'status' => 'processing',
+        ]);
         $this->actingAs($customer)->get(route('customer.history'))
             ->assertStatus(200)
             ->assertSee('Bukti')
@@ -1033,6 +1153,11 @@ class HalopawAppTest extends TestCase
         ])->assertSessionHasErrors('phone');
 
         // 6. Checkout
+        \App\Models\CartItem::create([
+            'user_id' => $customer->id,
+            'product_id' => Product::firstOrFail()->id,
+            'quantity' => 1,
+        ]);
         $this->actingAs($customer)->post(route('shop.checkout.process'), [
             'shipping_name' => $customer->name,
             'shipping_phone' => '081111111111',

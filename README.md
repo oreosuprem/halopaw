@@ -13,9 +13,9 @@ Lalu buka `http://127.0.0.1:8000` di browser.
 
 ## Akun Demo (Password semua akun: `password`)
 
-- **Pelanggan:** `olivia@gmail.com`
-- **Dokter Hewan:** `dr.arthur@halopaw.com`
-- **Admin Klinik:** `admin@halopaw.com`
-- **Owner:** `owner@halopaw.com`
+- **Pelanggan:** `user@gmail.com` (user)
+- **Dokter Hewan:** `drh.aero@halopaw.com` (drh. Aero)
+- **Admin Klinik:** `admin@halopaw.com` (Anggraini Mutiara Sundoro)
+- **Owner / Superadmin:** `owner@halopaw.com` (Aero Dhimas Syarif)
 
-Atau gunakan bar **Demo Akses Cepat** di bagian atas halaman web.
+Masuk melalui halaman `/masuk` menggunakan salah satu dari 4 akun di atas.
