@@ -66,7 +66,7 @@ class AuthController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:150', 'unique:users,email'],
-            'phone' => ['required', 'string', 'max:25'],
+            'phone' => ['required', 'string', new \App\Rules\IndonesianPhone()],
             'city' => ['required', 'string', 'max:80'],
             'address' => ['required', 'string', 'max:500'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
@@ -223,7 +223,7 @@ class AuthController extends Controller
         $user = Auth::user();
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'phone' => ['required', 'string', 'max:25'],
+            'phone' => ['required', 'string', new \App\Rules\IndonesianPhone()],
             'city' => ['nullable', 'string', 'max:80'],
             'address' => ['nullable', 'string', 'max:500'],
             'avatar' => ['nullable', 'image', 'max:2048'],

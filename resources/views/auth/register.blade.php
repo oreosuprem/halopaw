@@ -22,7 +22,7 @@
                     </div>
                 @endif
 
-                <form action="{{ route('register.post') }}" method="POST">
+                <form action="{{ route('register.post') }}" method="POST" autocomplete="off">
                     @csrf
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Nama Lengkap</label>
@@ -31,16 +31,16 @@
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">Email</label>
-                            <input type="email" name="email" value="{{ old('email') }}" class="form-control" required>
+                            <input type="email" name="email" value="{{ old('email') }}" class="form-control" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" style="background-color: #fff;" required>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">Nomor WhatsApp / HP</label>
-                            <input type="text" name="phone" value="{{ old('phone') }}" class="form-control" required>
+                            <input type="tel" name="phone" value="{{ old('phone') }}" class="form-control" inputmode="numeric" minlength="10" maxlength="14" pattern="08[1-9][0-9]{7,11}" title="Harus diawali 08, hanya angka, panjang 10–14 digit" required>
                         </div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Kota</label>
-                        <input type="text" name="city" value="{{ old('city') }}" class="form-control" placeholder="Contoh: Jakarta Selatan" required>
+                        <input type="text" name="city" value="{{ old('city') }}" class="form-control" required>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Alamat Lengkap</label>
@@ -49,11 +49,11 @@
                     <div class="row g-3 mb-4">
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">Kata Sandi</label>
-                            @include('auth.partials.password-input', ['name' => 'password'])
+                            @include('auth.partials.password-input', ['name' => 'password', 'autocomplete' => 'new-password', 'noAutofill' => true])
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">Konfirmasi Kata Sandi</label>
-                            @include('auth.partials.password-input', ['name' => 'password_confirmation'])
+                            @include('auth.partials.password-input', ['name' => 'password_confirmation', 'autocomplete' => 'new-password', 'noAutofill' => true])
                         </div>
                     </div>
                     <button type="submit" class="btn btn-hp-mint w-100 py-2">Daftar Sekarang</button>

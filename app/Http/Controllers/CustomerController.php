@@ -578,7 +578,7 @@ class CustomerController extends Controller
             'address' => ['required', 'string', 'max:500'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
-            'phone' => ['required', 'string', 'max:25'],
+            'phone' => ['required', 'string', new \App\Rules\IndonesianPhone()],
             'notes' => ['nullable', 'string', 'max:500'],
         ]);
 
@@ -881,7 +881,7 @@ class CustomerController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'phone' => ['required', 'string', 'max:25'],
+            'phone' => ['required', 'string', new \App\Rules\IndonesianPhone()],
             'city' => ['required', 'string', 'max:80'],
             'address' => ['required', 'string', 'max:500'],
             'avatar' => ['nullable', 'image', 'max:3072'],

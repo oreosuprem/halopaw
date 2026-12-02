@@ -20,7 +20,7 @@
             </div>
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Telepon Klinik</label>
-                <input type="text" name="clinic_phone" value="{{ old('clinic_phone', $settings['clinic_phone']) }}" class="form-control" required>
+                <input type="tel" name="clinic_phone" value="{{ old('clinic_phone', $settings['clinic_phone']) }}" class="form-control" inputmode="numeric" minlength="10" maxlength="14" pattern="08[1-9][0-9]{7,11}" title="Harus diawali 08, hanya angka, panjang 10–14 digit" required>
             </div>
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Email Klinik</label>
