@@ -16,33 +16,33 @@
         <div class="col-md-3 col-6">
             <div class="card-hp p-2 text-center h-100">
                 <div class="rounded-3 overflow-hidden mb-2" style="aspect-ratio: 4 / 3;">
-                    <img src="{{ asset('images/facilities/grooming-area.jpg') }}" alt="Area Grooming Higienis" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
+                    <img src="{{ asset('images/facilities/vet-practice.jpg') }}" alt="Ruang Periksa Dokter Hewan" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
                 </div>
-                <div class="small fw-bold">Area Grooming Higienis</div>
+                <div class="small fw-bold">Ruang Periksa Dokter Hewan</div>
             </div>
         </div>
         <div class="col-md-3 col-6">
             <div class="card-hp p-2 text-center h-100">
                 <div class="rounded-3 overflow-hidden mb-2" style="aspect-ratio: 4 / 3;">
-                    <img src="{{ asset('images/facilities/hotel-standard.jpg') }}" alt="Pet Hotel Standard" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
+                    <img src="{{ asset('images/facilities/grooming-area.jpg') }}" alt="Grooming Higienis &amp; Styling" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
                 </div>
-                <div class="small fw-bold">Pet Hotel Standard</div>
+                <div class="small fw-bold">Grooming Higienis &amp; Styling</div>
             </div>
         </div>
         <div class="col-md-3 col-6">
             <div class="card-hp p-2 text-center h-100">
                 <div class="rounded-3 overflow-hidden mb-2" style="aspect-ratio: 4 / 3;">
-                    <img src="{{ asset('images/facilities/hotel-deluxe.jpg') }}" alt="Pet Hotel Deluxe AC" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
+                    <img src="{{ asset('images/facilities/hotel-standard.jpg') }}" alt="Standard Room Terang &amp; Nyaman" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
                 </div>
-                <div class="small fw-bold">Pet Hotel Deluxe AC</div>
+                <div class="small fw-bold">Standard Room Terang &amp; Nyaman</div>
             </div>
         </div>
         <div class="col-md-3 col-6">
             <div class="card-hp p-2 text-center h-100">
                 <div class="rounded-3 overflow-hidden mb-2" style="aspect-ratio: 4 / 3;">
-                    <img src="{{ asset('images/facilities/hotel-vip.jpg') }}" alt="Pet Hotel VIP + CCTV" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
+                    <img src="{{ asset('images/facilities/hotel-deluxe.jpg') }}" alt="Deluxe Room Ber-AC &amp; CCTV" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
                 </div>
-                <div class="small fw-bold">Pet Hotel VIP + CCTV</div>
+                <div class="small fw-bold">Deluxe Room Ber-AC &amp; CCTV</div>
             </div>
         </div>
     </div>

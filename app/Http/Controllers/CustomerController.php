@@ -431,9 +431,8 @@ class CustomerController extends Controller
     }
 
     private const HOTEL_CAPACITIES = [
-        'Standard' => 5,
-        'Deluxe AC' => 3,
-        'VIP Suite' => 2,
+        'Standard Room' => 5,
+        'Deluxe Room' => 3,
     ];
 
     public function hotelCreate()
@@ -444,9 +443,8 @@ class CustomerController extends Controller
         $availability = $this->computeHotelAvailability($defaultIn, $defaultOut);
 
         $rooms = [
-            ['type' => 'Standard', 'price' => 75000, 'capacity' => 5, 'desc' => 'Kandang individual nyaman, ventilasi baik, makan 2-3x/hari.'],
-            ['type' => 'Deluxe AC', 'price' => 125000, 'capacity' => 3, 'desc' => 'Ruang ber-AC, alas tidur empuk, sesi bermain, update foto harian.'],
-            ['type' => 'VIP Suite', 'price' => 200000, 'capacity' => 2, 'desc' => 'Kamar privat luas ber-AC, pantau CCTV 24 jam, pendampingan ekstra.'],
+            ['type' => 'Standard Room', 'price' => 75000, 'capacity' => 5, 'desc' => 'Kandang individual bertingkat dengan rak istirahat, mangkuk stainless, area litter box, pencahayaan alami & ventilasi baik.'],
+            ['type' => 'Deluxe Room', 'price' => 125000, 'capacity' => 3, 'desc' => 'Ruang suite kaca privat ber-AC dengan kasur empuk, mangkuk makan/minum, kamera CCTV 24 jam, dan update foto harian.'],
         ];
         return view('customer.hotel.create', compact('pets', 'rooms', 'availability'));
     }
@@ -491,7 +489,7 @@ class CustomerController extends Controller
     {
         $data = $request->validate([
             'pet_id' => ['required', 'exists:pets,id'],
-            'room_type' => ['required', 'in:Standard,Deluxe AC,VIP Suite'],
+            'room_type' => ['required', 'in:Standard Room,Deluxe Room'],
             'check_in_date' => ['required', 'date', 'after_or_equal:today'],
             'check_out_date' => ['required', 'date', 'after:check_in_date'],
             'feeding_instructions' => ['nullable', 'string', 'max:500'],
@@ -505,9 +503,8 @@ class CustomerController extends Controller
             return back()->withInput()->with('error', 'Maaf, kamar Pet Hotel tipe ' . $data['room_type'] . ' pada tanggal tersebut sudah FULL.');
         }
         $priceMap = [
-            'Standard' => 75000,
-            'Deluxe AC' => 125000,
-            'VIP Suite' => 200000,
+            'Standard Room' => 75000,
+            'Deluxe Room' => 125000,
         ];
         $pricePerNight = $priceMap[$data['room_type']];
         $nights = max(1, Carbon::parse($data['check_in_date'])->diffInDays(Carbon::parse($data['check_out_date'])));
@@ -578,7 +575,7 @@ class CustomerController extends Controller
             'address' => ['required', 'string', 'max:500'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
-            'phone' => ['required', 'string', 'max:25'],
+            'phone' => ['required', 'string', new \App\Rules\IndonesianPhone()],
             'notes' => ['nullable', 'string', 'max:500'],
         ]);
 
@@ -881,7 +878,7 @@ class CustomerController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'phone' => ['required', 'string', 'max:25'],
+            'phone' => ['required', 'string', new \App\Rules\IndonesianPhone()],
             'city' => ['required', 'string', 'max:80'],
             'address' => ['required', 'string', 'max:500'],
             'avatar' => ['nullable', 'image', 'max:3072'],

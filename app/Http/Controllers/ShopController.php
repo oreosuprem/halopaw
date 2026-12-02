@@ -180,7 +180,7 @@ class ShopController extends Controller
 
         $data = $request->validate([
             'shipping_name' => ['required', 'string', 'max:120'],
-            'shipping_phone' => ['required', 'string', 'max:25'],
+            'shipping_phone' => ['required', 'string', new \App\Rules\IndonesianPhone()],
             'shipping_city' => ['required', 'string', 'max:80'],
             'shipping_address' => ['required', 'string', 'max:500'],
             'shipping_latitude' => ['nullable', 'numeric', 'between:-90,90'],

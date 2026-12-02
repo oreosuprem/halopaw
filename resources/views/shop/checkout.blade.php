@@ -18,7 +18,7 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold">Nomor HP / WA</label>
-                        <input type="text" name="shipping_phone" value="{{ old('shipping_phone', $user->phone) }}" class="form-control" required>
+                        <input type="tel" name="shipping_phone" value="{{ old('shipping_phone', $user->phone) }}" class="form-control" inputmode="numeric" minlength="10" maxlength="14" pattern="08[1-9][0-9]{7,11}" title="Harus diawali 08, hanya angka, panjang 10–14 digit" required>
                     </div>
                     <div class="col-12">
                         <label class="form-label fw-semibold">Kota / Kabupaten</label>

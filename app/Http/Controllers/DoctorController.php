@@ -315,7 +315,7 @@ class DoctorController extends Controller
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'phone' => ['required', 'string', 'max:25'],
+            'phone' => ['required', 'string', new \App\Rules\IndonesianPhone()],
             'avatar' => ['nullable', 'image', 'max:2048'],
             'specialization' => ['required', 'string', 'max:150'],
             'sip_number' => ['nullable', 'string', 'max:80'],

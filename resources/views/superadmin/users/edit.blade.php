@@ -35,7 +35,7 @@
             </div>
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Nomor HP</label>
-                <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" class="form-control">
+                <input type="tel" name="phone" value="{{ old('phone', $user->phone) }}" class="form-control" inputmode="numeric" minlength="10" maxlength="14" pattern="08[1-9][0-9]{7,11}" title="Harus diawali 08, hanya angka, panjang 10–14 digit">
             </div>
             <div class="col-md-6">
                 <label class="form-label fw-semibold">Kota</label>
