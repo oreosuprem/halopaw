@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" rx="28" fill="#F4FBF8"/>
+  <ellipse cx="200" cy="332" rx="115" ry="16" fill="#D4EDE2"/>
+  <rect x="96" y="108" width="208" height="210" rx="18" fill="#FFFFFF" stroke="#0F4C3A" stroke-width="4"/>
+  <rect x="98" y="156" width="204" height="110" fill="#E8F7F0"/>
+  <rect x="118" y="176" width="164" height="70" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+  <text x="200" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#0F4C3A">PET UNDERPAD</text>
+  <text x="200" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#10B981">CHARCOAL 20 PCS</text>
+</svg>

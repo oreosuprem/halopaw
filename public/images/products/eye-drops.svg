@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" rx="28" fill="#F4FBF8"/>
+  <ellipse cx="200" cy="338" rx="95" ry="15" fill="#D4EDE2"/>
+  <rect x="108" y="144" width="108" height="184" rx="14" fill="#0F4C3A"/>
+  <rect x="116" y="176" width="92" height="114" rx="8" fill="#FFFFFF"/>
+  <text x="162" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0F4C3A">STERILE</text>
+  <text x="162" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#10B981">EYE DROPS</text>
+  <circle cx="162" cy="264" r="12" fill="#E8F7F0" stroke="#0F4C3A" stroke-width="2.5"/>
+  <circle cx="162" cy="264" r="5" fill="#0F4C3A"/>
+  <path d="M258 108 L266 150 H250 Z" fill="#E2E8F0" stroke="#0F4C3A" stroke-width="3"/>
+  <rect x="238" y="150" width="40" height="26" rx="6" fill="#10B981"/>
+  <rect x="226" y="176" width="64" height="152" rx="18" fill="#FFFFFF" stroke="#0F4C3A" stroke-width="4"/>
+  <rect x="228" y="218" width="60" height="68" fill="#E8F7F0"/>
+  <path d="M258 236 C258 236 248 250 248 258 A10 10 0 0 0 268 258 C268 250 258 236 258 236 Z" fill="#10B981"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" fill="none">
+  <rect width="280" height="220" rx="16" fill="#F0FDF4"/>
+  <rect x="122" y="28" width="36" height="24" rx="6" fill="#0F4C3A"/>
+  <rect x="104" y="52" width="72" height="132" rx="16" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+  <rect x="114" y="76" width="52" height="82" rx="8" fill="#E6F7F2"/>
+  <text x="140" y="106" text-anchor="middle" fill="#0F4C3A" font-family="Arial, sans-serif" font-weight="bold" font-size="10">NUTRICOAT</text>
+  <text x="140" y="122" text-anchor="middle" fill="#10B981" font-family="Arial, sans-serif" font-weight="bold" font-size="9">OMEGA-3</text>
+  <text x="140" y="136" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="8">+ BIOTIN</text>
+</svg>

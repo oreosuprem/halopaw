@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" fill="none">
+  <rect width="280" height="220" rx="16" fill="#F0FDF4"/>
+  <rect x="66" y="48" width="148" height="124" rx="14" fill="#FFFFFF" stroke="#0F4C3A" stroke-width="3"/>
+  <rect x="66" y="48" width="148" height="36" rx="12" fill="#0F4C3A"/>
+  <text x="140" y="71" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="bold" font-size="12">OBAT CACING</text>
+  <circle cx="114" cy="118" r="14" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+  <circle cx="166" cy="118" r="14" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+  <text x="140" y="156" text-anchor="middle" fill="#0F4C3A" font-family="Arial, sans-serif" font-weight="bold" font-size="10">SPEKTRUM LUAS</text>
+</svg>

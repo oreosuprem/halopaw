@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" rx="28" fill="#F4FBF8"/>
+  <ellipse cx="200" cy="326" rx="102" ry="16" fill="#D4EDE2"/>
+  <rect x="108" y="138" width="184" height="176" rx="16" fill="#FFFFFF" stroke="#0F4C3A" stroke-width="4"/>
+  <ellipse cx="200" cy="138" rx="92" ry="20" fill="#E2E8F0" stroke="#0F4C3A" stroke-width="4"/>
+  <rect x="110" y="182" width="180" height="96" fill="#0F4C3A"/>
+  <rect x="110" y="182" width="180" height="12" fill="#10B981"/>
+  <text x="200" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">RECOVERY</text>
+  <text x="200" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#6EE7B7">WET FOOD 195g</text>
+</svg>

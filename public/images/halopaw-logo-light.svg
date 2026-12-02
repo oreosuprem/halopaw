@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 132" fill="none">
+  <defs>
+    <mask id="pawCrossMask">
+      <rect width="140" height="132" fill="white"/>
+      <rect x="59" y="71" width="16" height="42" rx="3.5" fill="black"/>
+      <rect x="46" y="84" width="42" height="16" rx="3.5" fill="black"/>
+    </mask>
+  </defs>
+  <!-- Left Paw Icon with Transparent Cutout Cross -->
+  <g mask="url(#pawCrossMask)">
+    <ellipse cx="23" cy="64" rx="16" ry="20" transform="rotate(-18 23 64)" fill="#6EE7B7"/>
+    <ellipse cx="48" cy="29" rx="14" ry="18" transform="rotate(-8 48 29)" fill="#6EE7B7"/>
+    <ellipse cx="83" cy="24" rx="14" ry="19" transform="rotate(8 83 24)" fill="#6EE7B7"/>
+    <ellipse cx="109" cy="49" rx="14" ry="17" transform="rotate(24 109 49)" fill="#6EE7B7"/>
+    <path d="M27 104c0-21 18-48 41-48 22 0 38 22 38 43 0 18-17 27-40 27-19 0-39-8-39-22z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Wordmark: halopaw -->
+  <text x="148" y="96" font-family="'Plus Jakarta Sans', 'Montserrat', 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="600" letter-spacing="-1.5">
+    <tspan fill="#FFFFFF">halo</tspan><tspan fill="#6EE7B7">paw</tspan>
+  </text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" rx="28" fill="#F4FBF8"/>
+  <ellipse cx="200" cy="338" rx="95" ry="15" fill="#D4EDE2"/>
+  <rect x="110" y="88" width="180" height="240" rx="20" fill="#0F4C3A"/>
+  <rect x="122" y="130" width="156" height="156" rx="12" fill="#FFFFFF"/>
+  <circle cx="200" cy="176" r="24" fill="#E8F7F0"/>
+  <ellipse cx="192" cy="158" rx="6" ry="14" fill="#10B981"/>
+  <ellipse cx="208" cy="158" rx="6" ry="14" fill="#10B981"/>
+  <circle cx="200" cy="180" r="14" fill="#10B981"/>
+  <text x="200" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#0F4C3A">RABBIT FOOD</text>
+  <text x="200" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#10B981">TIMOTHY PELLETS</text>
+</svg>

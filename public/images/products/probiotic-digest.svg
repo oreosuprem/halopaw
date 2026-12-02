@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect width="400" height="400" rx="28" fill="#F4FBF8"/>
+  <ellipse cx="200" cy="336" rx="92" ry="16" fill="#D4EDE2"/>
+  <rect x="135" y="96" width="130" height="32" rx="8" fill="#0F4C3A"/>
+  <rect x="145" y="128" width="110" height="14" rx="4" fill="#10B981"/>
+  <rect x="122" y="142" width="156" height="186" rx="22" fill="#FFFFFF" stroke="#0F4C3A" stroke-width="4"/>
+  <rect x="124" y="182" width="152" height="104" fill="#E8F7F0"/>
+  <rect x="124" y="182" width="152" height="10" fill="#10B981"/>
+  <circle cx="200" cy="218" r="20" fill="#0F4C3A"/>
+  <path d="M193 218 h14 M200 211 v14" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <text x="200" y="256" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#0F4C3A">DIGESTIVE</text>
+  <text x="200" y="274" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#10B981">PROBIOTIC CARE</text>
+</svg>
