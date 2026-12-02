@@ -30,19 +30,19 @@
         <span class="text-muted fw-semibold"><i class="bi bi-funnel me-1"></i>Topik Hewan:</span>
         @foreach(['' => 'Semua', 'Kucing' => 'Kucing', 'Anjing' => 'Anjing', 'Kelinci' => 'Kelinci'] as $spVal => $spLabel)
             <a href="{{ route('articles.index', array_filter(['hewan' => $spVal ?: null, 'q' => request('q')])) }}"
-               class="btn btn-sm py-1 px-3 {{ request('hewan', '') === $spVal ? 'btn-hp-mint' : 'btn-outline-secondary' }}">
+               class="btn btn-sm rounded-pill py-1 px-3 {{ request('hewan', '') === $spVal ? 'btn-hp-mint' : 'btn-outline-secondary' }}">
                 {{ $spLabel }}
             </a>
         @endforeach
     </div>
 
-    <div class="row g-4">
+    <div class="row g-2 g-md-4">
         @forelse($articles as $article)
-            <div class="col-md-6 col-lg-4">
-                <div class="card-hp p-4 h-100 d-flex flex-column justify-content-between">
+            <div class="col-6 col-md-6 col-lg-4">
+                <div class="card-hp p-2 p-sm-3 p-md-4 h-100 d-flex flex-column justify-content-between">
                     <div>
                         <div class="d-flex flex-wrap gap-1 mb-2">
-                            <span class="badge bg-success-subtle text-success">{{ $article->category }}</span>
+                            <span class="badge bg-success-subtle text-success" style="font-size: 0.64rem;">{{ $article->category }}</span>
                             @if($article->target_species)
                                 <span class="badge bg-info-subtle text-info">{{ $article->target_species }}</span>
                             @endif

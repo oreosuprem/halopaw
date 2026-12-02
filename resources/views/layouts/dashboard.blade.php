@@ -7,11 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" media="print" onload="this.media='all'">
     <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     </noscript>
     <style>
@@ -25,14 +25,29 @@
         }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #F8FAFC;
+            background-color: #F6F9F8;
             color: var(--hp-text-dark);
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -0.02em;
+        }
+        .form-control, .form-select {
+            border-radius: 11px;
+            border-color: #DCE5E1;
+            padding: 0.55rem 0.85rem;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--hp-mint);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
         }
         .sidebar {
             width: var(--sidebar-width);
             background-color: #FFFFFF;
-            border-right: 1px solid #E2E8F0;
-            box-shadow: 2px 0 12px rgba(15, 76, 58, 0.03);
+            border-right: 1px solid #E5ECE9;
+            box-shadow: 2px 0 18px rgba(15, 76, 58, 0.035);
             position: fixed;
             top: 0;
             bottom: 0;
@@ -98,6 +113,7 @@
         .sidebar-link.active {
             background-color: var(--hp-dark-green);
             color: #FFFFFF;
+            box-shadow: 0 6px 14px rgba(15, 76, 58, 0.16);
         }
         .sidebar-link.active i {
             color: #6EE7B7;
@@ -109,33 +125,45 @@
             flex-direction: column;
         }
         .top-navbar {
-            background-color: #FFFFFF;
-            border-bottom: 1px solid #E2E8F0;
-            box-shadow: 0 2px 10px rgba(15, 76, 58, 0.03);
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid #E5ECE9;
+            box-shadow: 0 2px 12px rgba(15, 76, 58, 0.035);
             padding: 0.85rem 1.5rem;
             position: sticky;
             top: 0;
             z-index: 1020;
         }
         .content-area {
-            padding: 1.5rem 1.75rem;
+            padding: 1.65rem 1.85rem;
             flex-grow: 1;
         }
         .card-halopaw {
             background-color: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 16px;
-            box-shadow: 0 2px 8px rgba(15, 76, 58, 0.025);
+            border: 1px solid #E5ECE9;
+            border-radius: 18px;
+            box-shadow: 0 2px 12px rgba(15, 76, 58, 0.03);
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
         }
         .table > :not(caption) > * > * {
-            padding: 0.78rem 0.75rem;
+            padding: 0.82rem 0.85rem;
+            border-bottom-color: #EDF2F0;
+        }
+        .table tbody tr {
+            transition: background-color 0.15s ease;
+        }
+        .table tbody tr:hover {
+            background-color: #F9FCFB;
         }
         .table thead th {
-            font-size: 0.78rem;
+            font-size: 0.74rem;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.03em;
+            letter-spacing: 0.04em;
             color: #475569;
-            background-color: #F8FAFC;
+            background-color: #F3F7F5;
+            border-bottom: 1px solid #E5ECE9;
         }
         @media print {
             .sidebar, .top-navbar, .no-print { display: none !important; }
@@ -148,23 +176,29 @@
             background-color: var(--hp-dark-green);
             color: #FFFFFF;
             font-weight: 600;
-            border-radius: 10px;
+            border-radius: 11px;
             border: none;
+            transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
         }
         .btn-halopaw-primary:hover {
             background-color: var(--hp-dark-green-hover);
             color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(15, 76, 58, 0.16);
         }
         .btn-halopaw-mint {
             background-color: var(--hp-mint);
             color: #FFFFFF;
             font-weight: 600;
-            border-radius: 10px;
+            border-radius: 11px;
             border: none;
+            transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
         }
         .btn-halopaw-mint:hover {
             background-color: #059669;
             color: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(16, 185, 129, 0.22);
         }
         @media (max-width: 991.98px) {
             .sidebar {
@@ -180,10 +214,28 @@
                 padding: 0.65rem 1rem;
             }
             .content-area {
-                padding: 1rem;
+                padding: 0.9rem;
             }
             .sidebar-link {
                 min-height: 44px;
+            }
+            body {
+                font-size: 0.875rem;
+            }
+            h1, .h1 { font-size: 1.22rem !important; }
+            h2, .h2 { font-size: 1.08rem !important; }
+            h3, .h3 { font-size: 1rem !important; }
+            h4, .h4 { font-size: 0.92rem !important; }
+            h5, .h5 { font-size: 0.86rem !important; }
+            .fs-3 { font-size: 1.22rem !important; }
+            .fs-4 { font-size: 1.05rem !important; }
+            .fs-5 { font-size: 0.9rem !important; }
+            .card-halopaw {
+                border-radius: 14px;
+            }
+            .table > :not(caption) > * > * {
+                padding: 0.55rem 0.6rem;
+                font-size: 0.82rem;
             }
         }
     </style>
