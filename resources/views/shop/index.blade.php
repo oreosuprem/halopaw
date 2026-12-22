@@ -72,10 +72,10 @@
         @forelse($products as $product)
             @php $fallbackSvg = $svgMap[$product->category?->slug] ?? 'images/prod-food.svg'; @endphp
             <div class="col-6 col-md-4 col-lg-3">
-                <div class="card-hp p-2 p-md-3 h-100 d-flex flex-column justify-content-between">
+                <div class="card-hp hp-no-shadow p-2 p-md-3 h-100 d-flex flex-column justify-content-between">
                     <div>
-                        <div class="rounded-4 d-flex align-items-center justify-content-center mb-2 mb-md-3 position-relative overflow-hidden border p-2" style="aspect-ratio: 1 / 1; background-color: #FAFDFC;">
-                            <img src="{{ asset($product->image ?: $fallbackSvg) }}" alt="{{ $product->name }}" loading="lazy" decoding="async" class="img-fluid h-100" style="object-fit: contain;">
+                        <div class="rounded-4 d-flex align-items-center justify-content-center mb-2 mb-md-3 position-relative overflow-hidden p-2" style="aspect-ratio: 1 / 1; background-color: #FFFFFF; border: 1px solid #EEF2F0;">
+                            <img src="{{ asset($product->image ?: $fallbackSvg) }}?v=20261222" alt="{{ $product->name }}" loading="lazy" decoding="async" class="w-100 h-100 d-block" style="object-fit: contain;">
                             @if($product->is_featured)
                                 <span class="badge bg-success position-absolute top-0 start-0 m-1 m-md-2" style="font-size: 0.62rem;">Unggulan</span>
                             @endif

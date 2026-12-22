@@ -20,9 +20,9 @@
                     'obat-vitamin' => 'images/prod-med.svg',
                     'perlengkapan-hewan' => 'images/prod-gear.svg',
                 ];
-                $productImg = asset($product->image ?: ($svgMap[$product->category?->slug] ?? 'images/prod-food.svg'));
+                $productImg = asset($product->image ?: ($svgMap[$product->category?->slug] ?? 'images/prod-food.svg')) . '?v=20261222';
             @endphp
-            <div class="card-hp p-4 d-flex align-items-center justify-content-center" style="min-height: 320px; background-color: #FFFFFF;">
+            <div class="card-hp hp-no-shadow p-4 d-flex align-items-center justify-content-center" style="min-height: 320px; background-color: #FFFFFF;">
                 <img src="{{ $productImg }}" alt="{{ $product->name }}" fetchpriority="high" decoding="async" class="img-fluid rounded-3" style="cursor: zoom-in; max-height: 290px; object-fit: contain;" data-bs-toggle="modal" data-bs-target="#productLightbox">
             </div>
             <div class="text-center small text-muted mt-2"><i class="bi bi-zoom-in me-1"></i>Klik gambar untuk memperbesar</div>

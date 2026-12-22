@@ -396,6 +396,10 @@
             border-color: #6EE7B7;
             box-shadow: 0 14px 30px rgba(15, 76, 58, 0.075);
         }
+        .hp-no-shadow,
+        .hp-no-shadow:hover {
+            box-shadow: none !important;
+        }
         .floating-chat-btn {
             position: fixed;
             bottom: 24px;

@@ -3,7 +3,7 @@
 @section('title', 'HALOPAW – Healthy Pets, Happy Paws')
 
 @section('head')
-<link rel="preload" as="image" href="{{ asset('images/hero-clinic.jpg') }}" fetchpriority="high">
+<link rel="preload" as="image" href="{{ asset('images/hero-clinic.jpg') }}?v={{ filemtime(public_path('images/hero-clinic.jpg')) }}" fetchpriority="high">
 <style>
     @media (max-width: 767.98px) {
         .hp-mini-card-title {
@@ -59,15 +59,25 @@
             </div>
 
             <div class="col-lg-5 d-none d-md-block">
-                <div class="card border-0 p-2 bg-white" style="border-radius: 22px; box-shadow: 0 18px 40px rgba(15, 76, 58, 0.1);">
-                    <div class="position-relative overflow-hidden rounded-4">
-                        <img src="{{ asset('images/hero-clinic.jpg') }}" alt="Dokter Hewan HALOPAW Memeriksa Kucing dan Anjing" class="img-fluid w-100 d-block" fetchpriority="high" decoding="async" style="height: 265px; object-fit: cover;">
-                        <div class="position-absolute bottom-0 start-0 end-0 p-3" style="background: linear-gradient(transparent, rgba(15,76,58,0.88));">
-                            <div class="d-flex justify-content-between align-items-center text-white small">
-                                <span><i class="bi bi-circle-fill text-success me-1" style="font-size: 0.55rem;"></i>Dokter Siap Melayani</span>
-                                <span class="fw-semibold">08:00 – 20:00 WIB</span>
+                <div class="card border-0 p-3 bg-white" style="border-radius: 22px; box-shadow: 0 18px 40px rgba(15, 76, 58, 0.08); border: 1px solid #E5ECE9 !important;">
+                    <div class="position-relative overflow-hidden rounded-4 mb-3">
+                        <img src="{{ asset('images/hero-clinic.jpg') }}?v={{ filemtime(public_path('images/hero-clinic.jpg')) }}" alt="Dokter Hewan HALOPAW Memeriksa Kucing dan Anjing" class="img-fluid w-100 d-block" fetchpriority="high" decoding="async" style="height: 225px; object-fit: cover; object-position: center 20%;">
+                        <span class="position-absolute top-0 start-0 m-3 badge rounded-pill bg-white text-dark shadow-sm px-3 py-2 d-inline-flex align-items-center gap-2">
+                            <span class="rounded-circle bg-success d-inline-block" style="width: 8px; height: 8px;"></span>
+                            <span class="fw-semibold" style="font-size: 0.74rem; color: #0F4C3A;">Buka 08:00 – 20:00 WIB</span>
+                        </span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2 px-1">
+                        <div class="d-flex align-items-center gap-2">
+                            <img src="{{ asset('images/doctors/dr-aero.jpg') }}" alt="drh. Aero" class="rounded-circle border border-success-subtle" style="width: 40px; height: 40px; object-fit: cover; object-position: top center;">
+                            <div>
+                                <div class="fw-bold small" style="color: #0F4C3A;">drh. Aero &amp; Tim</div>
+                                <div class="text-muted" style="font-size: 0.74rem;">Siap konsultasi &amp; tindakan medis</div>
                             </div>
                         </div>
+                        <a href="{{ route('customer.consultations.create') }}" class="btn btn-sm btn-hp-mint rounded-pill px-3 py-2 text-nowrap">
+                            Chat Dokter
+                        </a>
                     </div>
                 </div>
             </div>
@@ -159,11 +169,11 @@
                 ['img' => 'images/pet-rabbit.jpg', 'name' => 'Kelinci & Hewan Kecil', 'desc' => 'Perawatan gigi, pencernaan, dan nutrisi untuk kelinci, hamster, dan hewan kecil lainnya.'],
             ] as $petType)
                 <div class="col-4">
-                    <div class="card-hp p-2 p-md-3 h-100 text-center">
-                        <div class="rounded-3 overflow-hidden mb-2 mb-md-3 d-flex align-items-center justify-content-center" style="aspect-ratio: 1 / 1; background-color: #E2EDE9;">
-                            <img src="{{ asset($petType['img']) }}" alt="{{ $petType['name'] }}" loading="lazy" decoding="async" class="w-100 h-100 d-block" style="object-fit: contain; object-position: center center;">
+                    <div class="card-hp hp-no-shadow p-2 p-md-3 h-100 text-center">
+                        <div class="rounded-4 overflow-hidden mb-2 mb-md-3" style="aspect-ratio: 1 / 1; background-color: #E3F0EC;">
+                            <img src="{{ asset($petType['img']) }}?v=20261222" alt="{{ $petType['name'] }}" loading="lazy" decoding="async" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center 20%;">
                         </div>
-                        <h5 class="fw-bold mb-0 mb-md-2 hp-mini-card-title">{{ $petType['name'] }}</h5>
+                        <h5 class="fw-bold mb-0 mb-md-2 hp-mini-card-title" style="color: #0F4C3A;">{{ $petType['name'] }}</h5>
                         <p class="small text-muted mb-0 d-none d-md-block">{{ $petType['desc'] }}</p>
                     </div>
                 </div>
@@ -318,10 +328,10 @@
             @foreach($products as $product)
                 @php $fallbackSvg = $svgMap[$product->category?->slug] ?? 'images/prod-food.svg'; @endphp
                 <div class="col-6 col-md-4 col-lg-3">
-                    <div class="card-hp p-2 p-md-3 h-100 d-flex flex-column justify-content-between">
+                    <div class="card-hp hp-no-shadow p-2 p-md-3 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <div class="rounded-3 d-flex align-items-center justify-content-center mb-2 mb-md-3 overflow-hidden border p-2" style="aspect-ratio: 1 / 1; background-color: #FAFDFC;">
-                                <img src="{{ asset($product->image ?: $fallbackSvg) }}" alt="{{ $product->name }}" loading="lazy" decoding="async" class="img-fluid h-100" style="object-fit: contain;">
+                            <div class="rounded-4 d-flex align-items-center justify-content-center mb-2 mb-md-3 overflow-hidden p-2" style="aspect-ratio: 1 / 1; background-color: #FFFFFF; border: 1px solid #EEF2F0;">
+                                <img src="{{ asset($product->image ?: $fallbackSvg) }}?v=20261222" alt="{{ $product->name }}" loading="lazy" decoding="async" class="w-100 h-100 d-block" style="object-fit: contain;">
                             </div>
                             <span class="badge bg-light text-dark border mb-1" style="font-size: 0.64rem;">{{ $product->category?->name }}</span>
                             <h6 class="fw-bold mb-1 hp-mini-card-title">{{ $product->name }}</h6>

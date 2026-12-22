@@ -13,38 +13,24 @@
 <div class="container py-4">
 
     <div class="row g-2 g-md-3 mb-4 mb-md-5">
-        <div class="col-6 col-md-3">
-            <div class="card-hp p-2 text-center h-100">
-                <div class="rounded-3 overflow-hidden mb-2" style="aspect-ratio: 4 / 3;">
-                    <img src="{{ asset('images/facilities/vet-practice.jpg') }}" alt="Ruang Periksa Dokter Hewan" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
-                </div>
-                <div class="fw-bold" style="font-size: 0.78rem;">Ruang Periksa Dokter Hewan</div>
+        @foreach([
+            ['href' => '#cat-pemeriksaan', 'icon' => 'bi-heart-pulse-fill', 'title' => 'Medis & Vaksin', 'sub' => 'Periksa, vaksin, steril & scaling'],
+            ['href' => '#cat-grooming', 'icon' => 'bi-scissors', 'title' => 'Grooming Higienis', 'sub' => 'Mandi hangat, styling & anti-kutu'],
+            ['href' => '#cat-pet_hotel', 'icon' => 'bi-building-check', 'title' => 'Pet Hotel', 'sub' => 'Standard Room & Deluxe AC CCTV'],
+            ['href' => '#cat-homecare', 'icon' => 'bi-house-heart-fill', 'title' => 'Homecare', 'sub' => 'Dokter & tim datang ke rumah'],
+        ] as $navCard)
+            <div class="col-6 col-md-3">
+                <a href="{{ $navCard['href'] }}" class="card-hp hp-no-shadow p-3 h-100 d-flex align-items-start gap-2 gap-md-3 text-decoration-none">
+                    <span class="brand-badge flex-shrink-0" style="width: 38px; height: 38px; font-size: 1rem;">
+                        <i class="bi {{ $navCard['icon'] }}"></i>
+                    </span>
+                    <div>
+                        <div class="fw-bold small mb-1" style="color: #0F4C3A;">{{ $navCard['title'] }}</div>
+                        <div class="text-muted" style="font-size: 0.72rem; line-height: 1.35;">{{ $navCard['sub'] }}</div>
+                    </div>
+                </a>
             </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="card-hp p-2 text-center h-100">
-                <div class="rounded-3 overflow-hidden mb-2" style="aspect-ratio: 4 / 3;">
-                    <img src="{{ asset('images/facilities/grooming-area.jpg') }}" alt="Grooming Higienis &amp; Styling" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
-                </div>
-                <div class="fw-bold" style="font-size: 0.78rem;">Grooming Higienis &amp; Styling</div>
-            </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="card-hp p-2 text-center h-100">
-                <div class="rounded-3 overflow-hidden mb-2" style="aspect-ratio: 4 / 3;">
-                    <img src="{{ asset('images/facilities/hotel-standard.jpg') }}" alt="Standard Room Terang &amp; Nyaman" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
-                </div>
-                <div class="fw-bold" style="font-size: 0.78rem;">Standard Room Terang &amp; Nyaman</div>
-            </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="card-hp p-2 text-center h-100">
-                <div class="rounded-3 overflow-hidden mb-2" style="aspect-ratio: 4 / 3;">
-                    <img src="{{ asset('images/facilities/hotel-deluxe.jpg') }}" alt="Deluxe Room Ber-AC &amp; CCTV" class="w-100 h-100 d-block" style="object-fit: cover; object-position: center center;">
-                </div>
-                <div class="fw-bold" style="font-size: 0.78rem;">Deluxe Room Ber-AC &amp; CCTV</div>
-            </div>
-        </div>
+        @endforeach
     </div>
 
     @php
@@ -60,7 +46,7 @@
     @endphp
 
     @foreach($services as $cat => $items)
-        <div class="mb-5">
+        <div class="mb-5" id="cat-{{ $cat }}">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
                 <h4 class="fw-bold mb-0" style="color: #0F4C3A;">{{ $categoryLabels[$cat]['title'] ?? ucfirst($cat) }}</h4>
                 <a href="{{ $categoryLabels[$cat]['route'] ?? route('customer.appointments.create') }}" class="btn btn-sm btn-hp-mint rounded-pill px-3">
