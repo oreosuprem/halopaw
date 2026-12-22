@@ -18,10 +18,10 @@
                 $docReviews = ($reviewsByDoctor ?? collect())->get($doc->id, collect());
                 $docAvg = $docReviews->avg('rating');
             @endphp
-            <div class="col-md-6 col-lg-4">
+            <div class="{{ $doctors->count() === 1 ? 'col-md-8 col-lg-5' : 'col-md-6 col-lg-4' }}">
                 <div class="card-hp p-4 h-100 d-flex flex-column justify-content-between">
                     <div>
-                        <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center gap-3 mb-3 pb-3 border-bottom">
                             @if($doc->avatar)
                                 <img src="{{ asset($doc->avatar) }}" alt="{{ $doc->name }}" loading="lazy" decoding="async" class="rounded-circle flex-shrink-0 border border-2 border-success-subtle bg-white" style="width: 80px; height: 80px; object-fit: contain; object-position: center center;">
                             @else

@@ -81,7 +81,7 @@ class DatabaseSeeder extends Seeder
             'sip_number' => 'SIP-DRH/2024/0192-JKT',
             'experience_years' => 7,
             'education' => 'Harvard University – Integrative Biology',
-            'bio' => 'Dokter hewan lulusan Harvard University (Integrative Biology) yang melayani pemeriksaan umum, penyakit dalam, vaksinasi, bedah sterilisasi, hingga scaling gigi ultrasonik dengan pendekatan teliti, aman, dan ramah hewan.',
+            'bio' => 'Berpengalaman menangani pemeriksaan umum, penyakit dalam, vaksinasi, bedah sterilisasi, hingga scaling gigi ultrasonik dengan pendekatan teliti, aman, dan ramah hewan.',
             'schedule_days' => 'Senin - Sabtu',
             'schedule_hours' => '09:00 - 17:00',
             'consultation_fee' => 50000,
